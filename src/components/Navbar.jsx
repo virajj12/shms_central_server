@@ -307,7 +307,7 @@ export default function Navbar({
                 title="Generate a 6-digit PIN to pair a new kitchen edge server"
               >
                 <KeyRound className="h-3.5 w-3.5" />
-                <span className="hidden sm:inline">Pairing PIN</span>
+                <span className="hidden md:inline">Pairing PIN</span>
               </Button>
 
               <Button
@@ -318,7 +318,7 @@ export default function Navbar({
                 title="Review pending edge enrollments"
               >
                 <Inbox className="h-3.5 w-3.5" />
-                <span className="hidden sm:inline">Approvals</span>
+                <span className="hidden md:inline">Approvals</span>
                 {pending.length > 0 && (
                   <span className="absolute -top-1.5 -right-1.5 min-w-4 h-4 px-1 rounded-full bg-primary text-primary-foreground text-[10px] font-semibold tabular-nums flex items-center justify-center">
                     {pending.length}
@@ -330,7 +330,7 @@ export default function Navbar({
 
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="ghost" size="sm" className="hidden sm:flex items-center gap-2">
+              <Button variant="ghost" size="sm" className="hidden md:flex items-center gap-2">
                 <UserCheck className="h-3.5 w-3.5" />
                 <span className="font-medium text-foreground">
                   {user?.username || user?.user || 'Admin'}
@@ -377,7 +377,7 @@ export default function Navbar({
             title="Sign out of Console"
           >
             <LogOut className="h-3.5 w-3.5" />
-            <span className="hidden sm:inline">Logout</span>
+            <span className="hidden md:inline">Logout</span>
           </Button>
         </div>
       </header>
