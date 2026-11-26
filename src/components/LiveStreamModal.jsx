@@ -8,6 +8,7 @@ import {
   DialogDescription,
 } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
 
 export default function LiveStreamModal({ isOpen, onClose, node }) {
   const [selectedCamId, setSelectedCamId] = useState('');
@@ -25,35 +26,32 @@ export default function LiveStreamModal({ isOpen, onClose, node }) {
 
   return (
     <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="max-w-4xl p-0 gap-0 overflow-hidden border-zinc-800 bg-[#18181c]">
+      <DialogContent className="max-w-4xl p-0 gap-0 overflow-hidden">
         {/* Modal Header */}
-        <DialogHeader className="p-4 border-b border-zinc-800 text-left">
-          <DialogTitle className="text-sm font-bold text-white flex items-center gap-2">
-            <Video className="h-4 w-4 text-emerald-400" />
-            {node.name} &mdash; Live CCTV Feeds
+        <DialogHeader className="p-4 border-b border-border text-left">
+          <DialogTitle className="flex items-center gap-2">
+            <Video className="h-4 w-4 text-muted-foreground" />
+            <span>{node.name} &mdash; Live CCTV Feeds</span>
           </DialogTitle>
-          <DialogDescription className="text-xs text-zinc-400">
+          <DialogDescription>
             {node.hotel_name} &bull; {node.location}
           </DialogDescription>
         </DialogHeader>
 
         {/* Camera Switcher Pills */}
-        <div className="px-4 py-2 border-b border-zinc-800 bg-zinc-900/60 flex items-center gap-1.5 overflow-x-auto">
+        <div className="px-4 py-2.5 border-b border-border bg-muted/40 flex items-center gap-1.5 overflow-x-auto">
           {cameras.length === 0 ? (
-            <span className="text-xs text-zinc-500 italic">No cameras attached</span>
+            <span className="text-xs text-muted-foreground">No cameras attached</span>
           ) : (
             cameras.map((c) => (
-              <button
+              <Button
                 key={c.id}
+                variant={selectedCamId === c.id ? 'default' : 'outline'}
+                size="xs"
                 onClick={() => setSelectedCamId(c.id)}
-                className={`px-3 py-1 rounded-md text-xs font-medium border transition-all ${
-                  selectedCamId === c.id 
-                    ? 'bg-white text-zinc-950 border-white shadow-sm' 
-                    : 'bg-zinc-900 text-zinc-400 border-zinc-800 hover:text-white'
-                }`}
               >
                 {c.name}
-              </button>
+              </Button>
             ))
           )}
         </div>
@@ -61,28 +59,24 @@ export default function LiveStreamModal({ isOpen, onClose, node }) {
         {/* Video Player Stage */}
         <div className="relative aspect-video bg-black flex items-center justify-center overflow-hidden">
           {streamUrl ? (
-            <img 
-              src={streamUrl} 
-              alt="Live Edge Stream" 
+            <img
+              src={streamUrl}
+              alt="Live Edge Stream"
               className="w-full h-full object-contain"
             />
           ) : (
-            <div className="text-zinc-600 text-xs">No active camera stream</div>
+            <div className="text-muted-foreground text-xs">No active camera stream</div>
           )}
 
-          <div className="absolute top-3 left-3 flex items-center gap-2 px-2 py-1 rounded bg-black/70 border border-zinc-800 text-[10px] font-mono text-emerald-400">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 pulse-emerald" />
-            <span>LIVE PROXIED STREAM</span>
-          </div>
+          <Badge variant="outline" className="absolute top-3 left-3 bg-black/75 border-border/60 text-foreground">
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+            <span>Live Stream</span>
+          </Badge>
         </div>
 
         {/* Footer */}
-        <div className="p-3 border-t border-zinc-800 text-right bg-zinc-950/40">
-          <Button 
-            variant="secondary"
-            size="sm"
-            onClick={onClose}
-          >
+        <div className="p-3 border-t border-border text-right bg-muted/30">
+          <Button variant="secondary" size="sm" onClick={onClose}>
             Close Stream
           </Button>
         </div>

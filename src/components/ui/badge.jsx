@@ -3,24 +3,24 @@ import { cva } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const badgeVariants = cva(
-  "inline-flex items-center gap-1.5 rounded-md px-2 py-0.5 text-[10px] font-mono font-semibold uppercase tracking-wider transition-colors",
+  "inline-flex items-center gap-1.5 rounded-md border px-2 py-0.5 text-xs font-medium transition-colors focus:outline-none focus:ring-1 focus:ring-ring",
   {
     variants: {
       variant: {
         default:
-          "bg-white text-zinc-950 shadow-sm",
+          "border-transparent bg-primary text-primary-foreground shadow",
         secondary:
-          "bg-zinc-800 text-zinc-300 border border-zinc-700/80",
+          "border-transparent bg-secondary text-secondary-foreground",
         destructive:
-          "bg-rose-500/10 text-rose-400 border border-rose-500/30",
+          "border-rose-500/30 bg-rose-500/10 text-rose-400",
         outline:
-          "text-zinc-400 border border-zinc-800 bg-zinc-900/60",
+          "text-muted-foreground border-border bg-transparent",
         success:
-          "bg-emerald-500/10 text-emerald-400 border border-emerald-500/30",
+          "border-emerald-500/30 bg-emerald-500/10 text-emerald-400",
         warning:
-          "bg-amber-500/10 text-amber-400 border border-amber-500/30",
+          "border-amber-500/30 bg-amber-500/10 text-amber-300",
         ghost:
-          "text-zinc-400 hover:bg-zinc-800",
+          "border-transparent text-muted-foreground hover:bg-accent",
       },
     },
     defaultVariants: {

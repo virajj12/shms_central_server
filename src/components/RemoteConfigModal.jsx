@@ -57,92 +57,92 @@ export default function RemoteConfigModal({ isOpen, onClose, node, onSuccess }) 
 
   return (
     <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="max-w-md p-0 gap-0 overflow-hidden border-zinc-800 bg-[#18181c]">
-        <DialogHeader className="p-4 border-b border-zinc-800 text-left">
-          <DialogTitle className="text-sm font-bold text-white flex items-center gap-2">
-            <Sliders className="h-4 w-4 text-zinc-300" />
-            Remote Edge Configuration
+      <DialogContent className="max-w-md p-0 gap-0 overflow-hidden">
+        <DialogHeader className="p-4 border-b border-border text-left">
+          <DialogTitle className="flex items-center gap-2">
+            <Sliders className="h-4 w-4 text-muted-foreground" />
+            <span>Remote Edge Configuration</span>
           </DialogTitle>
-          <DialogDescription className="text-xs text-zinc-400">
+          <DialogDescription>
             {node.name} &bull; {node.hotel_name}
           </DialogDescription>
         </DialogHeader>
 
         <form onSubmit={handleSubmit} className="p-4 space-y-4">
-          <div className="space-y-1">
+          <div className="space-y-1.5">
             <Label htmlFor="window-size">
               AMFV Rolling Window Size (Frames)
             </Label>
-            <Input 
+            <Input
               id="window-size"
-              type="number" 
-              value={windowSize} 
+              type="number"
+              value={windowSize}
               onChange={(e) => setWindowSize(e.target.value)}
-              min="1" 
-              max="30" 
-              className="font-mono"
+              min="1"
+              max="30"
+              className="tabular-nums"
             />
-            <p className="text-[10px] text-zinc-500">Number of consecutive frames over which consensus is computed (default: 2-10).</p>
+            <p className="text-xs text-muted-foreground">Number of consecutive frames over which consensus is computed (default: 2–10).</p>
           </div>
 
-          <div className="space-y-1">
+          <div className="space-y-1.5">
             <div className="flex justify-between text-xs">
               <Label>Pest Consensus Threshold</Label>
-              <span className="font-mono text-rose-400 font-bold">{pestThreshold}%</span>
+              <span className="tabular-nums text-rose-400 font-semibold">{pestThreshold}%</span>
             </div>
-            <input 
-              type="range" 
-              min="5" 
-              max="90" 
-              step="5" 
+            <input
+              type="range"
+              min="5"
+              max="90"
+              step="5"
               value={pestThreshold}
               onChange={(e) => setPestThreshold(e.target.value)}
-              className="w-full accent-rose-500" 
+              className="w-full accent-rose-500"
             />
           </div>
 
-          <div className="space-y-1">
+          <div className="space-y-1.5">
             <div className="flex justify-between text-xs">
               <Label>Hygiene (PPE) Consensus Threshold</Label>
-              <span className="font-mono text-amber-400 font-bold">{hygieneThreshold}%</span>
+              <span className="tabular-nums text-amber-300 font-semibold">{hygieneThreshold}%</span>
             </div>
-            <input 
-              type="range" 
-              min="5" 
-              max="90" 
-              step="5" 
+            <input
+              type="range"
+              min="5"
+              max="90"
+              step="5"
               value={hygieneThreshold}
               onChange={(e) => setHygieneThreshold(e.target.value)}
-              className="w-full accent-amber-500" 
+              className="w-full accent-amber-400"
             />
           </div>
 
-          <div className="space-y-1">
+          <div className="space-y-1.5">
             <Label htmlFor="cooldown-sec">
               Alert Cooldown (Seconds)
             </Label>
-            <Input 
+            <Input
               id="cooldown-sec"
-              type="number" 
-              value={cooldown} 
+              type="number"
+              value={cooldown}
               onChange={(e) => setCooldown(e.target.value)}
-              min="5" 
-              max="300" 
-              className="font-mono"
+              min="5"
+              max="300"
+              className="tabular-nums"
             />
           </div>
 
-          <div className="pt-3 border-t border-zinc-800 flex justify-end gap-2 bg-zinc-950/20 -mx-4 -mb-4 p-4">
-            <Button 
-              type="button" 
+          <div className="pt-3 border-t border-border flex justify-end gap-2 bg-muted/30 -mx-4 -mb-4 p-4">
+            <Button
+              type="button"
               variant="outline"
               size="sm"
               onClick={onClose}
             >
               Cancel
             </Button>
-            <Button 
-              type="submit" 
+            <Button
+              type="submit"
               size="sm"
               disabled={saving}
             >

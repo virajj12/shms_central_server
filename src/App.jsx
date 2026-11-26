@@ -227,17 +227,17 @@ export default function App() {
 
   if (authChecking) {
     return (
-      <div className="min-h-screen bg-[#0f0f12] p-8 space-y-6">
+      <div className="min-h-screen bg-background p-8 space-y-6 max-w-7xl mx-auto">
         <div className="flex items-center justify-between">
           <Skeleton className="h-9 w-52" />
           <Skeleton className="h-9 w-36" />
         </div>
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
           {Array.from({ length: 6 }).map((_, i) => (
-            <Skeleton key={i} className="h-16 w-full" />
+            <Skeleton key={i} className="h-24 w-full" />
           ))}
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 pt-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 pt-2">
           {Array.from({ length: 6 }).map((_, i) => (
             <Skeleton key={i} className="h-56 w-full" />
           ))}
@@ -265,25 +265,24 @@ export default function App() {
   // 2. 404: Vanity hotel URL not found
   if (hotelNotFound) {
     return (
-      <div className="min-h-screen bg-[#0f0f12] text-zinc-100 flex items-center justify-center p-4">
-        <div className="max-w-md w-full bg-[#18181c] border border-zinc-800 rounded-2xl p-8 text-center space-y-4 shadow-2xl">
-          <div className="h-12 w-12 rounded-xl bg-zinc-900 border border-zinc-800 flex items-center justify-center mx-auto text-zinc-300">
+      <div className="min-h-screen bg-background text-foreground flex items-center justify-center p-4">
+        <Card className="max-w-md w-full p-8 text-center space-y-4">
+          <div className="h-12 w-12 rounded-lg bg-muted border border-border flex items-center justify-center mx-auto text-muted-foreground">
             <Building2 className="h-6 w-6" />
           </div>
-          <h1 className="text-xl font-bold text-white">Hotel Endpoint Not Found</h1>
-          <p className="text-xs text-zinc-400 leading-relaxed">
-            The endpoint <code className="text-zinc-200 font-mono">{window.location.pathname}</code> does not match any registered hotel organization.
+          <h1 className="text-xl font-semibold tracking-tight text-foreground">Hotel Endpoint Not Found</h1>
+          <p className="text-sm text-muted-foreground leading-relaxed">
+            The endpoint <span className="font-medium text-foreground">{window.location.pathname}</span> does not match any registered hotel organization.
           </p>
           <div className="pt-2 flex items-center justify-center gap-2">
-            <a
-              href="/"
-              className="inline-flex items-center gap-2 py-2 px-4 bg-white hover:bg-zinc-200 text-zinc-950 font-bold text-xs rounded-lg transition-colors"
-            >
-              <ArrowLeft className="h-3.5 w-3.5" />
-              <span>Hotel Portal Sign In</span>
-            </a>
+            <Button asChild>
+              <a href="/">
+                <ArrowLeft className="h-4 w-4" />
+                <span>Hotel Portal Sign In</span>
+              </a>
+            </Button>
           </div>
-        </div>
+        </Card>
       </div>
     );
   }
@@ -328,30 +327,24 @@ export default function App() {
   // 4. Access Denied: Hotel owner trying to access Operator Console (/admin)
   if (isAdminRoute && !currentUser.is_superadmin) {
     return (
-      <div className="min-h-screen bg-[#0f0f12] text-zinc-100 flex items-center justify-center p-4">
-        <div className="max-w-md w-full bg-[#18181c] border border-zinc-800 rounded-2xl p-8 text-center space-y-4 shadow-2xl">
-          <div className="h-12 w-12 rounded-xl bg-rose-500/10 border border-rose-500/30 flex items-center justify-center mx-auto text-rose-400">
+      <div className="min-h-screen bg-background text-foreground flex items-center justify-center p-4">
+        <Card className="max-w-md w-full p-8 text-center space-y-4">
+          <div className="h-12 w-12 rounded-lg bg-rose-500/10 border border-rose-500/30 flex items-center justify-center mx-auto text-rose-400">
             <ShieldAlert className="h-6 w-6" />
           </div>
-          <h1 className="text-lg font-bold text-white">Platform Operator Console Restricted</h1>
-          <p className="text-xs text-zinc-400 leading-relaxed">
-            You are signed in as a hotel owner (<code className="text-emerald-400">{currentUser.user}</code>). The operator console is reserved for the Service Provider.
+          <h1 className="text-lg font-semibold text-foreground">Platform Operator Console Restricted</h1>
+          <p className="text-sm text-muted-foreground leading-relaxed">
+            You are signed in as a hotel owner (<span className="font-medium text-foreground">{currentUser.user}</span>). The operator console is reserved for the Service Provider.
           </p>
           <div className="pt-2 flex items-center justify-center gap-2">
-            <a
-              href="/"
-              className="py-2 px-4 bg-white hover:bg-zinc-200 text-zinc-950 font-bold text-xs rounded-lg transition-colors"
-            >
-              Go to My Hotel Dashboard
-            </a>
-            <button
-              onClick={handleLogout}
-              className="py-2 px-4 bg-zinc-800 hover:bg-zinc-700 text-white font-semibold text-xs rounded-lg transition-colors"
-            >
+            <Button asChild>
+              <a href="/">Go to My Hotel Dashboard</a>
+            </Button>
+            <Button variant="secondary" onClick={handleLogout}>
               Sign Out
-            </button>
+            </Button>
           </div>
-        </div>
+        </Card>
       </div>
     );
   }
@@ -359,43 +352,35 @@ export default function App() {
   // 5. Access Denied: Admin MUST NOT have endpoint access to client hotels
   if (currentHotelPortal && currentUser.is_superadmin) {
     return (
-      <div className="min-h-screen bg-[#0f0f12] text-zinc-100 flex items-center justify-center p-4">
-        <Card className="max-w-md w-full p-8 text-center space-y-4 shadow-2xl">
-          <div className="h-12 w-12 rounded-xl bg-zinc-900 border border-zinc-800 flex items-center justify-center mx-auto text-zinc-300">
+      <div className="min-h-screen bg-background text-foreground flex items-center justify-center p-4">
+        <Card className="max-w-md w-full p-8 text-center space-y-4">
+          <div className="h-12 w-12 rounded-lg bg-muted border border-border flex items-center justify-center mx-auto text-muted-foreground">
             <ShieldAlert className="h-6 w-6" />
           </div>
-          <h1 className="text-lg font-bold text-white">Hotel Endpoint Access Restricted</h1>
-          <p className="text-xs text-zinc-400 leading-relaxed">
-            You are signed in as the Platform Operator (<code className="text-zinc-200 font-mono">{currentUser.user}</code>).
-            Platform operators manage hotel accounts from the Operator Console (<code className="text-zinc-200 font-mono">/admin</code>) and cannot access client surveillance feeds directly.
+          <h1 className="text-lg font-semibold text-foreground">Hotel Endpoint Access Restricted</h1>
+          <p className="text-sm text-muted-foreground leading-relaxed">
+            You are signed in as the Platform Operator (<span className="font-medium text-foreground">{currentUser.user}</span>).
+            Platform operators manage hotel accounts from the Operator Console (<span className="font-medium text-foreground">/admin</span>) and cannot access client surveillance feeds directly.
           </p>
-          <div className="p-3.5 rounded-xl bg-zinc-900 border border-zinc-800 text-left text-xs space-y-1.5">
-            <div className="text-zinc-300 font-semibold flex items-center gap-1.5">
-              <Building2 className="h-4 w-4 text-zinc-400" />
+          <div className="p-3.5 rounded-lg bg-muted/50 border border-border text-left text-xs space-y-1.5">
+            <div className="text-foreground font-medium flex items-center gap-1.5">
+              <Building2 className="h-4 w-4 text-muted-foreground" />
               <span>{currentHotelPortal.name} Client Portal</span>
             </div>
-            <div className="text-zinc-400 text-[11px]">
-              To manage this hotel's branches, cameras, and pairing PINs, sign in with this hotel's owner account:
+            <div className="text-muted-foreground">
+              To manage this hotel&apos;s branches, cameras, and pairing PINs, sign in with this hotel&apos;s owner account:
             </div>
-            <div className="text-[11px] font-mono bg-zinc-950 p-2 rounded-lg border border-zinc-800 text-zinc-300">
-              Username: <span className="text-zinc-100 font-bold">{currentHotelPortal.slug}</span><br />
-              Default Password: <span className="text-zinc-100 font-bold">grand123</span> <span className="text-zinc-500">(or set in /admin)</span>
+            <div className="text-xs bg-background p-2.5 rounded-md border border-border text-muted-foreground">
+              Username: <span className="text-foreground font-medium">{currentHotelPortal.slug}</span><br />
+              Default Password: <span className="text-foreground font-medium">grand123</span> <span>(or set in /admin)</span>
             </div>
           </div>
           <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-2">
-            <Button
-              variant="default"
-              onClick={handleLogout}
-              className="w-full sm:w-auto font-bold"
-            >
-              <LogOut className="h-3.5 w-3.5" />
+            <Button onClick={handleLogout} className="w-full sm:w-auto">
+              <LogOut className="h-4 w-4" />
               <span>Switch to Hotel Login</span>
             </Button>
-            <Button
-              variant="outline"
-              asChild
-              className="w-full sm:w-auto"
-            >
+            <Button variant="outline" asChild className="w-full sm:w-auto">
               <a href="/admin">Operator Console (/admin)</a>
             </Button>
           </div>
@@ -446,7 +431,7 @@ export default function App() {
 
   return (
     <TooltipProvider delayDuration={200}>
-      <div className="bg-[#0f0f12] text-zinc-100 min-h-screen flex flex-col selection:bg-white selection:text-black">
+      <div className="bg-background text-foreground min-h-screen flex flex-col selection:bg-primary selection:text-primary-foreground">
       {/* Main Navbar */}
       <Navbar
         overview={overview}
@@ -456,8 +441,8 @@ export default function App() {
         currentHotel={currentHotelPortal}
       />
 
-      {/* Secondary Tab Bar */}
-      <div className="border-b border-zinc-800/80 bg-[#141418] px-4 sm:px-6 py-2 flex items-center justify-between">
+      {/* Secondary Tab Bar — Authentic shadcn segmented control */}
+      <div className="border-b border-border bg-background/80 px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
         <Tabs
           value={activeTab === 'hotels' && !currentUser.is_superadmin ? 'nodes' : activeTab}
           onValueChange={(val) => {
@@ -467,31 +452,31 @@ export default function App() {
             }
           }}
         >
-          <TabsList className="bg-transparent border-0 p-0 gap-1 overflow-x-auto justify-start">
+          <TabsList className="overflow-x-auto max-w-full justify-start">
             {currentUser.is_superadmin ? (
               <>
-                <TabsTrigger value="hotels" className="flex items-center gap-2">
+                <TabsTrigger value="hotels" className="gap-2">
                   <Building2 className="h-3.5 w-3.5" />
-                  <span>Hotels &amp; Endpoints Directory</span>
+                  <span>Hotels &amp; Endpoints</span>
                 </TabsTrigger>
-                <TabsTrigger value="settings" className="flex items-center gap-2">
+                <TabsTrigger value="settings" className="gap-2">
                   <Settings className="h-3.5 w-3.5" />
                   <span>Platform Settings &amp; SMTP</span>
                 </TabsTrigger>
               </>
             ) : (
               <>
-                <TabsTrigger value="nodes" className="flex items-center gap-2">
+                <TabsTrigger value="nodes" className="gap-2">
                   <Server className="h-3.5 w-3.5" />
                   <span>
                     {currentHotelPortal ? `${currentHotelPortal.name} Branches` : 'Edge Kitchen Nodes'}
                   </span>
                 </TabsTrigger>
-                <TabsTrigger value="evidence" className="flex items-center gap-2">
+                <TabsTrigger value="evidence" className="gap-2">
                   <ImageIcon className="h-3.5 w-3.5" />
                   <span>Evidence Vault</span>
                 </TabsTrigger>
-                <TabsTrigger value="analytics" className="flex items-center gap-2">
+                <TabsTrigger value="analytics" className="gap-2">
                   <BarChart3 className="h-3.5 w-3.5" />
                   <span>Compliance &amp; Analytics</span>
                 </TabsTrigger>
@@ -501,16 +486,12 @@ export default function App() {
         </Tabs>
 
         {!currentUser.is_superadmin && (
-          <div>
-            <a
-              href="/api/fleet/export/csv"
-              download
-              className="py-1 px-2.5 rounded-lg border border-zinc-800 bg-zinc-900 hover:bg-zinc-800 text-zinc-300 text-xs font-semibold flex items-center gap-1.5 transition-colors shrink-0"
-            >
-              <FileSpreadsheet className="h-3.5 w-3.5 text-zinc-400" />
+          <Button variant="outline" size="sm" asChild>
+            <a href="/api/fleet/export/csv" download>
+              <FileSpreadsheet className="h-3.5 w-3.5" />
               <span className="hidden sm:inline">Export Hotel CSV</span>
             </a>
-          </div>
+          </Button>
         )}
       </div>
 
@@ -537,30 +518,30 @@ export default function App() {
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
                   <div>
-                    <h2 className="text-base font-bold text-white">
+                    <h2 className="text-lg font-semibold tracking-tight text-foreground">
                       {currentHotelPortal
-                        ? `${currentHotelPortal.name} — Deployed Kitchen Branches`
+                        ? `${currentHotelPortal.name} — Kitchen Branches`
                         : 'Deployed Hotel Edge Devices'}
                     </h2>
-                    <p className="text-xs text-zinc-400">
+                    <p className="text-sm text-muted-foreground">
                       {currentHotelPortal
-                        ? `Live camera feeds, AI telemetry, and remote management for ${currentHotelPortal.name}`
-                        : 'Live health, AI telemetry, and remote management across your kitchens'}
+                        ? `Live camera feeds, telemetry, and remote management for ${currentHotelPortal.name}`
+                        : 'Live health, telemetry, and remote management across your kitchens'}
                     </p>
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                   {nodes.length === 0 ? (
-                    <div className="col-span-full py-20 text-center text-zinc-500 border border-dashed border-zinc-800 rounded-2xl p-8">
-                      <ServerOff className="h-10 w-10 text-zinc-600 mx-auto mb-3" />
-                      <div className="text-sm font-semibold text-zinc-300">
+                    <Card className="col-span-full py-16 text-center items-center justify-center border-dashed">
+                      <ServerOff className="h-9 w-9 text-muted-foreground mx-auto mb-2" />
+                      <div className="text-sm font-semibold text-foreground">
                         No Edge Devices Registered Yet
                       </div>
-                      <div className="text-xs text-zinc-500 mt-1 max-w-sm mx-auto">
+                      <p className="text-xs text-muted-foreground mt-1 max-w-sm mx-auto">
                         When you connect a kitchen appliance using your hotel endpoint and pairing PIN, it will appear here.
-                      </div>
-                    </div>
+                      </p>
+                    </Card>
                   ) : (
                     nodes.map((node) => (
                       <NodeCard

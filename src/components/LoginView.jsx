@@ -110,24 +110,24 @@ export default function LoginView({ hotel = null, onLoginSuccess }) {
   };
 
   return (
-    <div className="min-h-screen bg-[#0f0f12] text-zinc-100 flex items-center justify-center p-4">
-      <div className="w-full max-w-md">
+    <div className="min-h-screen bg-background text-foreground flex items-center justify-center p-4">
+      <div className="w-full max-w-sm space-y-6">
         {/* Brand Header */}
-        <div className="text-center mb-6">
-          <div className="inline-flex items-center justify-center h-14 w-14 rounded-2xl bg-zinc-900 border border-zinc-800 shadow-2xl mb-3">
-            <Building2 className="h-7 w-7 text-zinc-200" />
+        <div className="flex flex-col items-center text-center space-y-2">
+          <div className="inline-flex items-center justify-center h-11 w-11 rounded-lg bg-muted border border-border">
+            <Building2 className="h-5 w-5 text-foreground" />
           </div>
 
-          <h1 className="text-2xl font-bold tracking-tight text-white">
+          <h1 className="text-xl font-semibold tracking-tight text-foreground">
             {hotel ? hotel.name : 'Hotel Fleet Portal'}
           </h1>
-          <p className="text-xs text-zinc-400 mt-1 font-medium">
-            Multi-branch CCTV hygiene &amp; compliance management service
+          <p className="text-xs text-muted-foreground">
+            Multi-branch CCTV hygiene &amp; compliance management
           </p>
         </div>
 
         {/* Card */}
-        <Card className="p-6 sm:p-8 space-y-4">
+        <Card className="p-6 gap-5">
           <form onSubmit={handleSubmit} className="space-y-4">
             {error && (
               <Alert variant="destructive">
@@ -136,32 +136,30 @@ export default function LoginView({ hotel = null, onLoginSuccess }) {
               </Alert>
             )}
 
-            <div className="space-y-1.5">
+            <div className="space-y-2">
               <Label htmlFor="hotel-endpoint">
-                Hotel Endpoint / Username
+                Hotel Endpoint or Username
               </Label>
               <div className="relative">
-                <Building2 className="absolute left-3 top-2.5 h-4 w-4 text-zinc-500 pointer-events-none" />
+                <Building2 className="absolute left-3 top-2.5 h-4 w-4 text-muted-foreground pointer-events-none" />
                 <Input
                   id="hotel-endpoint"
                   type="text"
                   required
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
-                  placeholder="Enter hotel endpoint (e.g. your-hotel)"
-                  className="pl-9 font-mono"
+                  placeholder="Enter hotel endpoint (e.g. grand-hotel)"
+                  className="pl-9"
                 />
               </div>
-              <span className="text-[10px] text-zinc-500 block">
-                Your hotel endpoint handle provided by the platform service provider.
-              </span>
+              <p className="text-xs text-muted-foreground">
+                Your hotel endpoint handle provided by the platform operator.
+              </p>
             </div>
 
-            <div className="space-y-1.5">
+            <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <Label htmlFor="hotel-password">
-                  Password
-                </Label>
+                <Label htmlFor="hotel-password">Password</Label>
                 <button
                   type="button"
                   onClick={() => {
@@ -171,13 +169,13 @@ export default function LoginView({ hotel = null, onLoginSuccess }) {
                     setForgotSuccess('');
                     setShowForgotModal(true);
                   }}
-                  className="text-[11px] text-zinc-400 hover:text-white hover:underline cursor-pointer"
+                  className="text-xs text-muted-foreground hover:text-foreground hover:underline cursor-pointer"
                 >
-                  Forgot Password?
+                  Forgot password?
                 </button>
               </div>
               <div className="relative">
-                <Lock className="absolute left-3 top-2.5 h-4 w-4 text-zinc-500 pointer-events-none" />
+                <Lock className="absolute left-3 top-2.5 h-4 w-4 text-muted-foreground pointer-events-none" />
                 <Input
                   id="hotel-password"
                   type="password"
@@ -185,16 +183,15 @@ export default function LoginView({ hotel = null, onLoginSuccess }) {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
-                  className="pl-9 font-mono"
+                  className="pl-9"
                 />
               </div>
             </div>
 
             <Button
               type="submit"
-              variant="default"
               disabled={loading}
-              className="w-full mt-2 font-bold"
+              className="w-full"
             >
               {loading ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
@@ -206,30 +203,30 @@ export default function LoginView({ hotel = null, onLoginSuccess }) {
           </form>
 
           {/* Footer Navigation */}
-          <div className="pt-3 border-t border-zinc-800/80 flex items-center justify-between text-[11px] text-zinc-500">
-            <span>Powered by SHMS SaaS</span>
+          <div className="pt-4 border-t border-border flex items-center justify-between text-xs text-muted-foreground">
+            <span>SHMS Cloud</span>
             <a
               href="/admin/login"
-              className="text-zinc-400 hover:text-amber-400 flex items-center gap-1 transition-colors"
+              className="hover:text-foreground flex items-center gap-1 transition-colors"
               title="Access Platform Operator Admin Console"
             >
-              <span>Service Operator Login</span>
-              <ArrowRight className="h-3 w-3" />
+              <span>Operator Login</span>
+              <ArrowRight className="h-3.5 w-3.5" />
             </a>
           </div>
         </Card>
       </div>
 
-      {/* Forgot Password Modal (Via App Password SMTP - Dialog) */}
+      {/* Forgot Password Modal (Dialog) */}
       <Dialog open={showForgotModal} onOpenChange={setShowForgotModal}>
         <DialogContent className="max-w-md">
-          <DialogHeader className="pb-3 border-b border-zinc-800">
+          <DialogHeader className="pb-3 border-b border-border">
             <div className="flex items-center gap-2">
-              <KeyRound className="h-5 w-5 text-zinc-300" />
-              <DialogTitle className="text-sm font-bold text-white">Reset Hotel Password</DialogTitle>
+              <KeyRound className="h-4 w-4 text-muted-foreground" />
+              <DialogTitle>Reset Hotel Password</DialogTitle>
             </div>
-            <DialogDescription className="text-xs text-zinc-400 pt-1">
-              Recover your hotel management account credentials via registered security email.
+            <DialogDescription>
+              Recover your hotel management credentials via registered security email.
             </DialogDescription>
           </DialogHeader>
 
@@ -248,15 +245,13 @@ export default function LoginView({ hotel = null, onLoginSuccess }) {
           )}
 
           {forgotStep === 1 ? (
-            <form onSubmit={handleRequestOtp} className="space-y-3.5 text-xs">
-              <p className="text-zinc-400 text-xs leading-relaxed">
+            <form onSubmit={handleRequestOtp} className="space-y-4">
+              <p className="text-xs text-muted-foreground leading-relaxed">
                 Enter your Hotel Endpoint handle or registered contact email. We will send a 6-digit verification code to your registered email address.
               </p>
 
-              <div className="space-y-1">
-                <Label htmlFor="forgot-identifier">
-                  Hotel Endpoint or Email
-                </Label>
+              <div className="space-y-2">
+                <Label htmlFor="forgot-identifier">Hotel Endpoint or Email</Label>
                 <Input
                   id="forgot-identifier"
                   type="text"
@@ -264,7 +259,6 @@ export default function LoginView({ hotel = null, onLoginSuccess }) {
                   placeholder="e.g. your-hotel"
                   value={forgotIdentifier}
                   onChange={(e) => setForgotIdentifier(e.target.value)}
-                  className="font-mono focus-visible:border-emerald-500 focus-visible:ring-emerald-500"
                 />
               </div>
 
@@ -279,7 +273,6 @@ export default function LoginView({ hotel = null, onLoginSuccess }) {
                 </Button>
                 <Button
                   type="submit"
-                  variant="emerald"
                   size="sm"
                   disabled={forgotLoading}
                 >
@@ -289,15 +282,13 @@ export default function LoginView({ hotel = null, onLoginSuccess }) {
               </div>
             </form>
           ) : (
-            <form onSubmit={handleVerifyOtp} className="space-y-3.5 text-xs">
-              <p className="text-zinc-400 text-xs leading-relaxed">
-                Enter the 6-digit verification code sent to <strong className="text-white">{maskedEmail}</strong> along with your new password.
+            <form onSubmit={handleVerifyOtp} className="space-y-4">
+              <p className="text-xs text-muted-foreground leading-relaxed">
+                Enter the 6-digit verification code sent to <strong className="text-foreground">{maskedEmail}</strong> along with your new password.
               </p>
 
-              <div className="space-y-1">
-                <Label htmlFor="otp-code">
-                  6-Digit Verification Code
-                </Label>
+              <div className="space-y-2">
+                <Label htmlFor="otp-code">6-Digit Verification Code</Label>
                 <Input
                   id="otp-code"
                   type="text"
@@ -306,14 +297,12 @@ export default function LoginView({ hotel = null, onLoginSuccess }) {
                   placeholder="123456"
                   value={otpCode}
                   onChange={(e) => setOtpCode(e.target.value.replace(/[^0-9]/g, ''))}
-                  className="font-mono text-center tracking-widest text-base focus-visible:border-emerald-500 focus-visible:ring-emerald-500"
+                  className="text-center tracking-widest text-base tabular-nums"
                 />
               </div>
 
-              <div className="space-y-1">
-                <Label htmlFor="new-password">
-                  New Access Password
-                </Label>
+              <div className="space-y-2">
+                <Label htmlFor="new-password">New Access Password</Label>
                 <Input
                   id="new-password"
                   type="password"
@@ -321,7 +310,6 @@ export default function LoginView({ hotel = null, onLoginSuccess }) {
                   placeholder="Minimum 5 characters"
                   value={newPassword}
                   onChange={(e) => setNewPassword(e.target.value)}
-                  className="font-mono focus-visible:border-emerald-500 focus-visible:ring-emerald-500"
                 />
               </div>
 
@@ -331,13 +319,11 @@ export default function LoginView({ hotel = null, onLoginSuccess }) {
                   variant="ghost"
                   size="sm"
                   onClick={() => setForgotStep(1)}
-                  className="text-zinc-400 hover:text-white"
                 >
                   &larr; Re-enter Endpoint
                 </Button>
                 <Button
                   type="submit"
-                  variant="emerald"
                   size="sm"
                   disabled={forgotLoading}
                 >

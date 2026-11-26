@@ -23,7 +23,6 @@ export default function NodeCard({
 }) {
   const [copiedId, setCopiedId] = useState(false);
   const isOnline = node.status === 'online';
-  const duplexConnected = Boolean(node.duplex_connected);
   const isPending = node.status === 'pending' || node.enrollment_status === 'pending';
   const cameras = node.cameras || [];
   const telemetry = node.telemetry || {};
@@ -36,38 +35,36 @@ export default function NodeCard({
     : 'Never';
 
   return (
-    <Card className={`justify-between hover:border-zinc-700 transition-all ${
-      isOnline ? 'border-zinc-800' : 'border-zinc-800/80 bg-zinc-950/20'
-    }`}>
-      <div>
+    <Card className="justify-between p-5 hover:border-zinc-700">
+      <div className="space-y-4">
         {/* Header */}
-        <CardHeader className="flex-row items-start justify-between gap-3 space-y-0 pb-0">
-          <div className="min-w-0">
+        <CardHeader className="flex-row items-start justify-between gap-3 space-y-0">
+          <div className="min-w-0 space-y-1">
             <div className="flex items-center gap-2">
-              <span className={`h-2 w-2 rounded-full shrink-0 ${isOnline ? 'bg-emerald-500' : 'bg-zinc-600'}`} />
-              <CardTitle className="text-sm font-bold text-white truncate" title={node.name}>
+              <span className={`h-2 w-2 rounded-full shrink-0 ${isOnline ? 'bg-emerald-500' : 'bg-muted-foreground'}`} />
+              <CardTitle className="text-sm font-semibold truncate" title={node.name}>
                 {node.name}
               </CardTitle>
             </div>
-            <CardDescription className="text-xs text-zinc-400 mt-0.5 truncate">
-              {node.hotel_name} &bull; <span>{node.location}</span>
+            <CardDescription className="truncate">
+              {node.hotel_name} &bull; {node.location}
             </CardDescription>
           </div>
 
           <CardAction className="m-0 shrink-0">
-            <Badge variant={isOnline ? 'outline' : 'destructive'} className={isOnline ? 'text-zinc-300' : ''}>
+            <Badge variant={isOnline ? 'outline' : 'destructive'} className="capitalize">
               {node.status}
             </Badge>
           </CardAction>
         </CardHeader>
 
-        <CardContent className="p-0 pt-4">
+        <CardContent className="space-y-3">
           {/* Telemetry Row */}
-          <div className="grid grid-cols-3 gap-2 p-2.5 rounded-xl bg-zinc-900/80 border border-zinc-800/80 text-[11px]">
-            <div>
-              <span className="text-zinc-500 text-[10px] block">Kitchen Session ID</span>
-              <div className="flex items-center gap-1.5 mt-0.5">
-                <span className="font-mono text-zinc-200 font-semibold truncate block" title={node.id}>
+          <div className="grid grid-cols-3 gap-3 p-3 rounded-lg bg-muted/40 border border-border text-xs">
+            <div className="min-w-0">
+              <span className="text-muted-foreground block text-[11px]">Session ID</span>
+              <div className="flex items-center gap-1 mt-0.5">
+                <span className="font-medium text-foreground truncate block tabular-nums" title={node.id}>
                   {node.id}
                 </span>
                 <Button
@@ -83,56 +80,56 @@ export default function NodeCard({
                   title="Copy Kitchen Session ID"
                 >
                   {copiedId ? (
-                    <Check className="h-3 w-3 text-zinc-200" />
+                    <Check className="h-3 w-3 text-foreground" />
                   ) : (
-                    <Copy className="h-3 w-3 text-zinc-500 hover:text-zinc-200" />
+                    <Copy className="h-3 w-3 text-muted-foreground" />
                   )}
                 </Button>
               </div>
             </div>
             <div>
-              <span className="text-zinc-500 text-[10px] block">Cameras</span>
-              <span className="font-mono text-white font-semibold block">{cameras.length} Active</span>
+              <span className="text-muted-foreground block text-[11px]">Cameras</span>
+              <span className="font-medium text-foreground block mt-0.5 tabular-nums">{cameras.length} Active</span>
             </div>
             <div>
-              <span className="text-zinc-500 text-[10px] block">Last Ping</span>
-              <span className="font-mono text-zinc-400 block">{lastSeen}</span>
+              <span className="text-muted-foreground block text-[11px]">Last Ping</span>
+              <span className="text-muted-foreground block mt-0.5 tabular-nums">{lastSeen}</span>
             </div>
           </div>
 
           {/* Duplex Sync Strip */}
-          <div className="mt-2 flex flex-wrap items-center gap-1.5 text-[10px] font-mono">
-            <Badge variant="outline" className="text-zinc-300">
-              <span className={`mr-1.5 inline-block h-1.5 w-1.5 rounded-full ${isOnline ? 'bg-emerald-500' : 'bg-zinc-600'}`} />
+          <div className="flex flex-wrap items-center gap-1.5">
+            <Badge variant="outline">
+              <span className={`h-1.5 w-1.5 rounded-full ${isOnline ? 'bg-emerald-500' : 'bg-muted-foreground'}`} />
               {isOnline ? 'Duplex linked' : 'Offline'}
             </Badge>
             {unsynced > 0 && (
-              <Badge variant="warning">
+              <Badge variant="warning" className="tabular-nums">
                 {unsynced} unsynced
               </Badge>
             )}
-            <Badge variant="outline" className="text-zinc-400">
-              Last sync {lastSync}
+            <Badge variant="secondary" className="tabular-nums">
+              Synced {lastSync}
             </Badge>
             {telemetry.cpu_percent != null && (
-              <Badge variant="outline" className="text-zinc-500">
+              <Badge variant="outline" className="tabular-nums">
                 CPU {Math.round(telemetry.cpu_percent)}%
               </Badge>
             )}
           </div>
 
           {/* Active Cameras Badges */}
-          <div className="mt-3">
-            <span className="text-[10px] font-bold text-zinc-500 uppercase tracking-wider block mb-1.5">Monitored Feeds</span>
+          <div>
+            <span className="text-xs font-medium text-muted-foreground block mb-1.5">Monitored Feeds</span>
             <div className="flex flex-wrap gap-1.5">
               {cameras.length === 0 ? (
-                <span className="text-xs text-zinc-600 italic">No cameras attached</span>
+                <span className="text-xs text-muted-foreground">No cameras attached</span>
               ) : (
                 cameras.map((c) => (
-                  <Badge key={c.id || c.name} variant="outline" className="text-zinc-300 gap-1.5 font-normal">
-                    <span className={`h-1.5 w-1.5 rounded-full ${c.connected ? 'bg-emerald-500' : 'bg-zinc-600'}`} />
-                    <span>{c.name}</span>
-                    {c.fps != null && <span className="text-zinc-500">{c.fps}fps</span>}
+                  <Badge key={c.id || c.name} variant="outline" className="font-normal">
+                    <span className={`h-1.5 w-1.5 rounded-full ${c.connected ? 'bg-emerald-500' : 'bg-muted-foreground'}`} />
+                    <span className="text-foreground">{c.name}</span>
+                    {c.fps != null && <span className="text-muted-foreground tabular-nums">{c.fps} fps</span>}
                   </Badge>
                 ))
               )}
@@ -142,16 +139,15 @@ export default function NodeCard({
       </div>
 
       {/* Action Toolbar */}
-      <CardFooter className="p-0 mt-5 pt-4 border-t border-zinc-800/80 flex items-center justify-between gap-2">
+      <CardFooter className="mt-4 pt-4 border-t border-border flex items-center justify-between gap-2">
         {isPending ? (
           <Button
-            variant="default"
-            className="flex-1 font-bold"
+            className="flex-1"
             onClick={() => onApprove && onApprove(node.request_id || node.id)}
             title="Approve this kitchen node to grant cloud access"
           >
             <CheckCircle className="h-4 w-4" />
-            <span>Approve & Connect Node</span>
+            <span>Approve &amp; Connect Node</span>
           </Button>
         ) : (
           <>
@@ -163,8 +159,8 @@ export default function NodeCard({
               disabled={!isOnline}
               title={isOnline ? "Capture a live JPEG snapshot from the edge camera" : "Edge appliance is offline"}
             >
-              <Camera className="h-3.5 w-3.5 text-zinc-300" />
-              <span>Live Snapshot</span>
+              <Camera className="h-3.5 w-3.5" />
+              <span>Snapshot</span>
             </Button>
 
             <Button
@@ -174,7 +170,7 @@ export default function NodeCard({
               disabled={!isOnline}
               title={isOnline ? "Ask the edge to sync pending incidents now" : "Edge appliance is offline"}
             >
-              <RefreshCw className="h-3.5 w-3.5 text-zinc-300" />
+              <RefreshCw className="h-3.5 w-3.5" />
               <span>Sync</span>
             </Button>
 
@@ -184,7 +180,7 @@ export default function NodeCard({
               onClick={() => onOpenConfig(node)}
               title="Remote Edge Settings & AMFV"
             >
-              <Sliders className="h-3.5 w-3.5 text-zinc-300" />
+              <Sliders className="h-3.5 w-3.5" />
               <span>Config</span>
             </Button>
           </>
@@ -194,7 +190,7 @@ export default function NodeCard({
           variant="ghost"
           size="icon-sm"
           onClick={() => onDelete(node.id)}
-          className="text-zinc-500 hover:text-rose-400 hover:bg-rose-500/10"
+          className="text-muted-foreground hover:text-rose-400 hover:bg-rose-500/10"
           title="Deregister Node"
         >
           <Trash2 className="h-4 w-4" />

@@ -9,7 +9,7 @@ import {
   ArrowLeft,
 } from 'lucide-react';
 import { api } from '../services/api';
-import { Card, CardContent } from '@/components/ui/card';
+import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
@@ -45,99 +45,93 @@ export default function AdminLoginView({ onLoginSuccess }) {
   };
 
   return (
-    <div className="min-h-screen bg-[#0a0a0c] text-zinc-100 flex items-center justify-center p-4">
-      <div className="w-full max-w-md">
+    <div className="min-h-screen bg-background text-foreground flex items-center justify-center p-4">
+      <div className="w-full max-w-sm space-y-6">
         {/* Brand Header */}
-        <div className="text-center mb-6">
-          <div className="inline-flex items-center justify-center h-14 w-14 rounded-2xl bg-zinc-900 border border-zinc-800 shadow-2xl mb-3">
-            <ShieldAlert className="h-7 w-7 text-zinc-200" />
+        <div className="flex flex-col items-center text-center space-y-2">
+          <div className="inline-flex items-center justify-center h-11 w-11 rounded-lg bg-muted border border-border">
+            <ShieldAlert className="h-5 w-5 text-foreground" />
           </div>
-
-          <div className="mb-2">
-            <Badge variant="outline" className="text-zinc-300">
-              SERVICE PROVIDER OPERATOR
-            </Badge>
-          </div>
-
-          <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-white">
-            Platform Operator Console
+          <Badge variant="secondary">Platform Operator</Badge>
+          <h1 className="text-xl font-semibold tracking-tight text-foreground">
+            Operator Console
           </h1>
-          <p className="text-xs text-zinc-400 mt-1 font-medium">
-            Central endpoint provisioning &amp; hotel tenant management
+          <p className="text-xs text-muted-foreground">
+            Central endpoint provisioning &amp; tenant management
           </p>
         </div>
 
-        {/* Card */}
-        <Card className="p-6 sm:p-8 space-y-4">
-          <form onSubmit={handleSubmit} className="space-y-4">
-            {error && (
-              <Alert variant="destructive">
-                <AlertCircle className="h-4 w-4" />
-                <AlertDescription>{error}</AlertDescription>
-              </Alert>
-            )}
+        {/* Auth Card */}
+        <Card className="p-6 gap-5">
+          <CardHeader className="p-0">
+            <CardTitle className="text-base">Sign in as Operator</CardTitle>
+            <CardDescription>
+              Enter your administrator credentials to manage hotel tenants.
+            </CardDescription>
+          </CardHeader>
 
-            <div className="space-y-1.5">
-              <Label htmlFor="admin-username">
-                Operator Username
-              </Label>
-              <div className="relative">
-                <User className="absolute left-3 top-2.5 h-4 w-4 text-zinc-500 pointer-events-none" />
-                <Input
-                  id="admin-username"
-                  type="text"
-                  required
-                  value={username}
-                  onChange={(e) => setUsername(e.target.value)}
-                  placeholder="admin"
-                  className="pl-9 font-mono"
-                />
-              </div>
-            </div>
-
-            <div className="space-y-1.5">
-              <Label htmlFor="admin-password">
-                Operator Master Password
-              </Label>
-              <div className="relative">
-                <Lock className="absolute left-3 top-2.5 h-4 w-4 text-zinc-500 pointer-events-none" />
-                <Input
-                  id="admin-password"
-                  type="password"
-                  required
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  placeholder="••••••••"
-                  className="pl-9 font-mono"
-                />
-              </div>
-            </div>
-
-            <Button
-              type="submit"
-              variant="default"
-              disabled={loading}
-              className="w-full mt-2 font-bold"
-            >
-              {loading ? (
-                <Loader2 className="h-4 w-4 animate-spin" />
-              ) : (
-                <LogIn className="h-4 w-4" />
+          <CardContent className="p-0">
+            <form onSubmit={handleSubmit} className="space-y-4">
+              {error && (
+                <Alert variant="destructive">
+                  <AlertCircle className="h-4 w-4" />
+                  <AlertDescription>{error}</AlertDescription>
+                </Alert>
               )}
-              <span>{loading ? 'Authenticating...' : 'Sign In as Operator'}</span>
-            </Button>
-          </form>
 
-          <div className="pt-3 border-t border-zinc-800/80 flex items-center justify-between text-[11px] text-zinc-500">
+              <div className="space-y-2">
+                <Label htmlFor="admin-username">Operator Username</Label>
+                <div className="relative">
+                  <User className="absolute left-3 top-2.5 h-4 w-4 text-muted-foreground pointer-events-none" />
+                  <Input
+                    id="admin-username"
+                    type="text"
+                    required
+                    value={username}
+                    onChange={(e) => setUsername(e.target.value)}
+                    placeholder="admin"
+                    className="pl-9"
+                  />
+                </div>
+              </div>
+
+              <div className="space-y-2">
+                <Label htmlFor="admin-password">Master Password</Label>
+                <div className="relative">
+                  <Lock className="absolute left-3 top-2.5 h-4 w-4 text-muted-foreground pointer-events-none" />
+                  <Input
+                    id="admin-password"
+                    type="password"
+                    required
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    placeholder="••••••••"
+                    className="pl-9"
+                  />
+                </div>
+              </div>
+
+              <Button type="submit" disabled={loading} className="w-full">
+                {loading ? (
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                ) : (
+                  <LogIn className="h-4 w-4" />
+                )}
+                <span>{loading ? 'Authenticating...' : 'Sign In as Operator'}</span>
+              </Button>
+            </form>
+          </CardContent>
+
+          <CardFooter className="p-0 pt-4 border-t border-border flex items-center justify-between text-xs text-muted-foreground">
             <a
               href="/"
-              className="hover:text-zinc-300 flex items-center gap-1 transition-colors"
+              className="hover:text-foreground flex items-center gap-1 transition-colors"
             >
-              <ArrowLeft className="h-3 w-3" />
+              <ArrowLeft className="h-3.5 w-3.5" />
               <span>Hotel Owners Portal</span>
             </a>
-            <span className="font-mono">SHMS Core</span>
-          </div>
+            <span>SHMS Core</span>
+          </CardFooter>
         </Card>
       </div>
     </div>

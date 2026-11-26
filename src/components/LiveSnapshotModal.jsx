@@ -14,6 +14,7 @@ import {
   DialogDescription,
 } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
 
 export default function LiveSnapshotModal({ isOpen, onClose, node }) {
   const [selectedCamId, setSelectedCamId] = useState('');
@@ -60,43 +61,40 @@ export default function LiveSnapshotModal({ isOpen, onClose, node }) {
 
   return (
     <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="max-w-5xl p-0 gap-0 overflow-hidden border-zinc-800 bg-[#18181c]">
-        <DialogHeader className="p-4 border-b border-zinc-800 text-left">
-          <DialogTitle className="text-sm font-bold text-white flex items-center gap-2">
-            <Camera className="h-4 w-4 text-zinc-300" />
-            {node.name} &mdash; Live Snapshot
+      <DialogContent className="max-w-5xl p-0 gap-0 overflow-hidden">
+        <DialogHeader className="p-4 border-b border-border text-left">
+          <DialogTitle className="flex items-center gap-2">
+            <Camera className="h-4 w-4 text-muted-foreground" />
+            <span>{node.name} &mdash; Live Snapshot</span>
           </DialogTitle>
-          <DialogDescription className="text-xs text-zinc-400">
+          <DialogDescription>
             {node.hotel_name} &bull; {node.location}
           </DialogDescription>
         </DialogHeader>
 
-        <div className="px-4 py-2 border-b border-zinc-800 bg-zinc-900/60 flex items-center gap-1.5 overflow-x-auto">
+        <div className="px-4 py-2.5 border-b border-border bg-muted/40 flex items-center gap-1.5 overflow-x-auto">
           {cameras.length === 0 ? (
-            <span className="text-xs text-zinc-500 italic">No cameras attached</span>
+            <span className="text-xs text-muted-foreground">No cameras attached</span>
           ) : (
             cameras.map((camera) => (
-              <button
+              <Button
                 key={camera.id}
+                variant={selectedCamId === camera.id ? 'default' : 'outline'}
+                size="xs"
                 onClick={() => handleSelectCamera(camera.id)}
                 disabled={loading}
-                className={`px-3 py-1 rounded-md text-xs font-medium border transition-all disabled:opacity-50 ${
-                  selectedCamId === camera.id
-                    ? 'bg-white text-zinc-950 border-white shadow-sm'
-                    : 'bg-zinc-900 text-zinc-400 border-zinc-800 hover:text-white'
-                }`}
               >
                 {camera.name}
-              </button>
+              </Button>
             ))
           )}
         </div>
 
         <div className="relative aspect-video bg-black flex items-center justify-center overflow-hidden">
           {loading && (
-            <div className="flex flex-col items-center gap-2 text-zinc-400">
-              <Loader2 className="h-7 w-7 animate-spin text-emerald-400" />
-              <span className="text-xs font-mono">Requesting snapshot from edge...</span>
+            <div className="flex flex-col items-center gap-2 text-muted-foreground">
+              <Loader2 className="h-7 w-7 animate-spin text-foreground" />
+              <span className="text-xs">Requesting snapshot from edge...</span>
             </div>
           )}
 
@@ -109,22 +107,22 @@ export default function LiveSnapshotModal({ isOpen, onClose, node }) {
           )}
 
           {!loading && !image && (
-            <div className="flex flex-col items-center gap-2 px-8 text-center text-rose-300">
+            <div className="flex flex-col items-center gap-2 px-8 text-center text-rose-400">
               <AlertTriangle className="h-7 w-7" />
               <span className="text-xs">{error || 'No snapshot received'}</span>
             </div>
           )}
 
           {!loading && image && (
-            <div className="absolute top-3 left-3 flex items-center gap-2 px-2 py-1 rounded bg-black/70 border border-zinc-800 text-[10px] font-mono text-emerald-400">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 pulse-emerald" />
-              <span>ON-DEMAND EDGE SNAPSHOT</span>
-            </div>
+            <Badge variant="outline" className="absolute top-3 left-3 bg-black/75 border-border/60 text-foreground">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+              <span>On-Demand Snapshot</span>
+            </Badge>
           )}
         </div>
 
-        <div className="p-3 border-t border-zinc-800 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 bg-zinc-950/40">
-          <div className="text-[11px] text-zinc-400 font-mono">
+        <div className="p-3 border-t border-border flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 bg-muted/30">
+          <div className="text-xs text-muted-foreground tabular-nums">
             {meta?.camera_name && <span>{meta.camera_name} &bull; </span>}
             {meta?.timestamp ? new Date(meta.timestamp).toLocaleString() : 'Awaiting capture'}
             {error && image && <span className="text-amber-300"> &bull; refresh failed</span>}

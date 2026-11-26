@@ -234,18 +234,17 @@ export default function HotelsManagerView({
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <Building2 className="h-5 w-5 text-zinc-300" />
-            <h2 className="text-base font-bold text-white">
-              Multi-Tenant Hotels & Brands Directory
+            <Building2 className="h-5 w-5 text-muted-foreground" />
+            <h2 className="text-lg font-semibold tracking-tight text-foreground">
+              Hotels &amp; Endpoints Directory
             </h2>
           </div>
-          <p className="text-xs text-zinc-400 mt-0.5">
-            Manage hotel tenants, vanity portal URLs (Instagram-style /:hotel-slug), and assign dedicated hotel admin credentials.
+          <p className="text-sm text-muted-foreground mt-0.5">
+            Manage hotel tenants, vanity portal URLs (/:hotel-slug), and dedicated hotel credentials.
           </p>
         </div>
 
         <Button
-          variant="default"
           onClick={() => {
             setCreateError('');
             setShowCreateModal(true);
@@ -257,66 +256,66 @@ export default function HotelsManagerView({
       </div>
 
       {/* KPI Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <Card size="sm" className="flex-row items-center justify-between p-4">
           <div>
-            <CardDescription className="text-[11px] font-semibold text-zinc-400 uppercase tracking-wider block">
+            <CardDescription className="text-xs font-medium">
               Registered Hotels
             </CardDescription>
-            <CardTitle className="text-2xl font-bold font-mono text-white mt-1">
+            <CardTitle className="text-2xl font-bold tabular-nums mt-1">
               {hotels.length}
             </CardTitle>
           </div>
-          <div className="h-10 w-10 rounded-xl bg-zinc-900 border border-zinc-800 flex items-center justify-center text-zinc-300 shrink-0">
-            <Building2 className="h-5 w-5" />
+          <div className="h-9 w-9 rounded-md bg-muted border border-border flex items-center justify-center text-muted-foreground shrink-0">
+            <Building2 className="h-4 w-4" />
           </div>
         </Card>
 
         <Card size="sm" className="flex-row items-center justify-between p-4">
           <div>
-            <CardDescription className="text-[11px] font-semibold text-zinc-400 uppercase tracking-wider block">
+            <CardDescription className="text-xs font-medium">
               Total Kitchen Branches
             </CardDescription>
-            <CardTitle className="text-2xl font-bold font-mono text-white mt-1">
+            <CardTitle className="text-2xl font-bold tabular-nums mt-1">
               {totalKitchens}
             </CardTitle>
           </div>
-          <div className="h-10 w-10 rounded-xl bg-zinc-900 border border-zinc-800 flex items-center justify-center text-zinc-300 shrink-0">
-            <Server className="h-5 w-5" />
+          <div className="h-9 w-9 rounded-md bg-muted border border-border flex items-center justify-center text-muted-foreground shrink-0">
+            <Server className="h-4 w-4" />
           </div>
         </Card>
 
         <Card size="sm" className="flex-row items-center justify-between p-4">
           <div>
-            <CardDescription className="text-[11px] font-semibold text-zinc-400 uppercase tracking-wider block">
+            <CardDescription className="text-xs font-medium">
               Active Online Nodes
             </CardDescription>
-            <CardTitle className="text-2xl font-bold font-mono text-white mt-1">
+            <CardTitle className="text-2xl font-bold tabular-nums mt-1">
               {totalOnline}
             </CardTitle>
           </div>
-          <div className="h-10 w-10 rounded-xl bg-zinc-900 border border-zinc-800 flex items-center justify-center text-zinc-300 shrink-0">
-            <ShieldCheck className="h-5 w-5" />
+          <div className="h-9 w-9 rounded-md bg-muted border border-border flex items-center justify-center text-muted-foreground shrink-0">
+            <ShieldCheck className="h-4 w-4" />
           </div>
         </Card>
       </div>
 
       {/* Filter / Search Bar */}
       <div className="relative flex items-center">
-        <Search className="absolute left-3 h-4 w-4 text-zinc-500 pointer-events-none" />
+        <Search className="absolute left-3 h-4 w-4 text-muted-foreground pointer-events-none" />
         <Input
           type="text"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Search by hotel name, slug (e.g. /grand-hotel), or admin username..."
-          className="pl-9 pr-14 h-10 bg-[#18181c]"
+          className="pl-9 pr-14 h-9"
         />
         {search && (
           <Button
             variant="ghost"
             size="xs"
             onClick={() => setSearch('')}
-            className="absolute right-2 text-zinc-500 hover:text-zinc-300"
+            className="absolute right-1.5"
           >
             Clear
           </Button>
@@ -326,13 +325,13 @@ export default function HotelsManagerView({
       {/* Hotels Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         {filteredHotels.length === 0 ? (
-          <div className="col-span-full py-16 text-center text-zinc-500 border border-dashed border-zinc-800 rounded-2xl p-8">
-            <Building2 className="h-10 w-10 text-zinc-600 mx-auto mb-2" />
-            <div className="text-sm font-semibold text-zinc-300">No Hotels Found</div>
-            <div className="text-xs text-zinc-500 mt-1">
+          <Card className="col-span-full py-16 text-center items-center justify-center border-dashed">
+            <Building2 className="h-9 w-9 text-muted-foreground mx-auto mb-2" />
+            <div className="text-sm font-semibold text-foreground">No Hotels Found</div>
+            <div className="text-xs text-muted-foreground mt-1">
               {search ? 'Try clearing your search query.' : 'Click "Provision New Hotel" to register your first hotel brand.'}
             </div>
-          </div>
+          </Card>
         ) : (
           filteredHotels.map((hotel) => {
             const portalUrl = `${originUrl}/${hotel.slug}`;
@@ -341,14 +340,14 @@ export default function HotelsManagerView({
             return (
               <Card
                 key={hotel.id}
-                className={`justify-between transition-all ${
-                  isSuspended ? 'border-rose-950/50 bg-rose-950/5' : 'border-zinc-800 hover:border-zinc-700'
+                className={`justify-between p-5 ${
+                  isSuspended ? 'border-rose-500/30 bg-rose-500/5' : 'hover:border-zinc-700'
                 }`}
               >
-                <div>
+                <div className="space-y-4">
                   {/* Header */}
-                  <CardHeader className="flex-row items-start justify-between gap-3 space-y-0 pb-0">
-                    <div className="min-w-0">
+                  <CardHeader className="flex-row items-start justify-between gap-3 space-y-0">
+                    <div className="min-w-0 space-y-1">
                       <div className="flex items-center gap-2">
                         <span
                           className={`h-2 w-2 rounded-full shrink-0 ${
@@ -356,69 +355,68 @@ export default function HotelsManagerView({
                               ? 'bg-rose-500'
                               : hotel.online_count > 0
                               ? 'bg-emerald-500'
-                              : 'bg-zinc-600'
+                              : 'bg-muted-foreground'
                           }`}
                         />
-                        <CardTitle className="text-sm font-bold text-white truncate" title={hotel.name}>
+                        <CardTitle className="text-sm font-semibold truncate" title={hotel.name}>
                           {hotel.name}
                         </CardTitle>
                       </div>
-                      <CardDescription className="text-[11px] text-zinc-400 font-mono mt-0.5 truncate">
+                      <CardDescription className="text-xs truncate">
                         ID: {hotel.id}
                       </CardDescription>
                     </div>
 
                     <CardAction className="m-0 shrink-0">
-                      <Badge variant={isSuspended ? 'destructive' : 'outline'} className={!isSuspended ? 'text-zinc-300' : ''}>
+                      <Badge variant={isSuspended ? 'destructive' : 'outline'} className="capitalize">
                         {hotel.status}
                       </Badge>
                     </CardAction>
                   </CardHeader>
 
-                  <CardContent className="p-0 pt-3.5">
+                  <CardContent className="space-y-3">
                     {/* Client Endpoint Handle Pill */}
-                    <div className="p-2 rounded-xl bg-zinc-900/90 border border-zinc-800 flex items-center justify-between gap-2 text-xs">
-                      <div className="flex items-center gap-1.5 min-w-0 font-mono">
-                        <span className="text-zinc-500 shrink-0">Client Endpoint:</span>
-                        <span className="text-emerald-400 font-semibold truncate select-all">
+                    <div className="p-2.5 rounded-lg bg-muted/40 border border-border flex items-center justify-between gap-2 text-xs">
+                      <div className="flex items-center gap-1.5 min-w-0">
+                        <span className="text-muted-foreground shrink-0">Endpoint:</span>
+                        <span className="text-foreground font-medium truncate select-all">
                           /{hotel.slug}
                         </span>
                       </div>
 
-                      <div className="flex items-center gap-1 shrink-0">
-                        <Button
-                          variant="outline"
-                          size="xs"
-                          onClick={(e) => handleCopyLink(hotel.slug, e)}
-                          title="Copy client login link to provide to hotel owner"
-                        >
-                          {copiedSlug === hotel.slug ? (
-                            <>
-                              <Check className="h-3 w-3 text-emerald-400" />
-                              <span className="text-emerald-400">Copied!</span>
-                            </>
-                          ) : (
-                            <>
-                              <Copy className="h-3 w-3" />
-                              <span>Copy Link</span>
-                            </>
-                          )}
-                        </Button>
-                      </div>
+                      <Button
+                        variant="outline"
+                        size="xs"
+                        onClick={(e) => handleCopyLink(hotel.slug, e)}
+                        title="Copy client login link to provide to hotel owner"
+                        className="shrink-0"
+                      >
+                        {copiedSlug === hotel.slug ? (
+                          <>
+                            <Check className="h-3 w-3" />
+                            <span>Copied</span>
+                          </>
+                        ) : (
+                          <>
+                            <Copy className="h-3 w-3" />
+                            <span>Copy Link</span>
+                          </>
+                        )}
+                      </Button>
                     </div>
 
                     {/* Stats Grid */}
-                    <div className="grid grid-cols-2 gap-2 mt-3 p-2.5 rounded-xl bg-zinc-900/50 border border-zinc-800/80 text-[11px]">
+                    <div className="grid grid-cols-2 gap-3 p-3 rounded-lg bg-muted/40 border border-border text-xs">
                       <div>
-                        <span className="text-zinc-500 text-[10px] block">Kitchen Branches</span>
-                        <span className="font-mono text-zinc-200 font-semibold block mt-0.5">
-                          {hotel.kitchen_count} of {hotel.max_kitchens || 20} Max ({hotel.online_count} Online)
+                        <span className="text-muted-foreground block text-[11px]">Kitchen Branches</span>
+                        <span className="font-medium text-foreground block mt-0.5 tabular-nums">
+                          {hotel.kitchen_count} of {hotel.max_kitchens || 20} ({hotel.online_count} online)
                         </span>
                       </div>
 
                       <div>
-                        <span className="text-zinc-500 text-[10px] block">Owner Login Handle</span>
-                        <span className="font-mono text-emerald-400 font-semibold block mt-0.5 truncate" title={`Sign in with username: ${hotel.admin_username || hotel.slug}`}>
+                        <span className="text-muted-foreground block text-[11px]">Owner Username</span>
+                        <span className="font-medium text-foreground block mt-0.5 truncate" title={`Sign in with username: ${hotel.admin_username || hotel.slug}`}>
                           {hotel.admin_username || hotel.slug}
                         </span>
                       </div>
@@ -426,8 +424,8 @@ export default function HotelsManagerView({
                   </CardContent>
                 </div>
 
-                {/* Actions Toolbar (Superadmin Operator Only Manages) */}
-                <CardFooter className="p-0 mt-5 pt-3.5 border-t border-zinc-800/80 flex items-center justify-between gap-1.5">
+                {/* Actions Toolbar */}
+                <CardFooter className="mt-4 pt-4 border-t border-border flex items-center justify-between gap-2">
                   <Button
                     variant="outline"
                     size="sm"
@@ -493,15 +491,15 @@ export default function HotelsManagerView({
         )}
       </div>
 
-      {/* Modal: Provision New Hotel (shadcn/ui Dialog) */}
+      {/* Modal: Provision New Hotel (Dialog) */}
       <Dialog open={showCreateModal} onOpenChange={setShowCreateModal}>
         <DialogContent className="max-w-lg">
-          <DialogHeader className="pb-3 border-b border-zinc-800">
+          <DialogHeader className="pb-3 border-b border-border">
             <div className="flex items-center gap-2">
-              <Building2 className="h-5 w-5 text-emerald-400" />
-              <DialogTitle className="text-base font-bold text-white">Provision New Hotel Brand</DialogTitle>
+              <Building2 className="h-4 w-4 text-muted-foreground" />
+              <DialogTitle>Provision New Hotel Brand</DialogTitle>
             </div>
-            <DialogDescription className="text-xs text-zinc-400">
+            <DialogDescription>
               Create a new client hotel tenant, vanity endpoint, and credentials.
             </DialogDescription>
           </DialogHeader>
@@ -513,8 +511,8 @@ export default function HotelsManagerView({
             </Alert>
           )}
 
-          <form onSubmit={handleCreateHotel} className="space-y-3.5 text-xs">
-            <div className="space-y-1">
+          <form onSubmit={handleCreateHotel} className="space-y-4">
+            <div className="space-y-1.5">
               <Label htmlFor="company-name">
                 Hotel Company / Brand Name
               </Label>
@@ -525,16 +523,15 @@ export default function HotelsManagerView({
                 placeholder="Enter hotel company or brand name"
                 value={formData.company_name}
                 onChange={handleNameChange}
-                className="focus-visible:border-emerald-500 focus-visible:ring-emerald-500"
               />
             </div>
 
-            <div className="space-y-1">
+            <div className="space-y-1.5">
               <Label htmlFor="hotel-slug">
-                Vanity URL Slug (Instagram-style Username)
+                Vanity URL Slug
               </Label>
               <div className="flex items-center gap-1.5">
-                <span className="text-zinc-500 font-mono text-xs select-none">{originUrl}/</span>
+                <span className="text-muted-foreground text-xs select-none">{originUrl}/</span>
                 <Input
                   id="hotel-slug"
                   type="text"
@@ -549,16 +546,15 @@ export default function HotelsManagerView({
                         .replace(/[^a-z0-9-]/g, ''),
                     })
                   }
-                  className="font-mono text-zinc-100"
                 />
               </div>
-              <span className="text-[10px] text-zinc-500 mt-0.5 block font-mono">
+              <span className="text-xs text-muted-foreground mt-0.5 block">
                 This hotel will manage all its branches at this link.
               </span>
             </div>
 
             <div className="grid grid-cols-2 gap-3">
-              <div className="space-y-1">
+              <div className="space-y-1.5">
                 <Label htmlFor="admin-username">
                   Hotel Admin Username
                 </Label>
@@ -574,11 +570,10 @@ export default function HotelsManagerView({
                       admin_username: e.target.value.trim(),
                     })
                   }
-                  className="font-mono"
                 />
               </div>
 
-              <div className="space-y-1">
+              <div className="space-y-1.5">
                 <Label htmlFor="admin-password">
                   Initial Password
                 </Label>
@@ -594,13 +589,12 @@ export default function HotelsManagerView({
                       admin_password: e.target.value,
                     })
                   }
-                  className="font-mono"
                 />
               </div>
             </div>
 
             <div className="grid grid-cols-2 gap-3">
-              <div className="space-y-1">
+              <div className="space-y-1.5">
                 <Label htmlFor="contact-email">
                   Contact Email (Optional)
                 </Label>
@@ -618,7 +612,7 @@ export default function HotelsManagerView({
                 />
               </div>
 
-              <div className="space-y-1">
+              <div className="space-y-1.5">
                 <Label htmlFor="max-kitchens">
                   Max Kitchen Branches
                 </Label>
@@ -634,12 +628,12 @@ export default function HotelsManagerView({
                       max_kitchens: e.target.value,
                     })
                   }
-                  className="font-mono"
+                  className="tabular-nums"
                 />
               </div>
             </div>
 
-            <div className="pt-3 border-t border-zinc-800 flex items-center justify-end gap-2">
+            <div className="pt-3 border-t border-border flex items-center justify-end gap-2">
               <Button
                 type="button"
                 variant="outline"

@@ -201,35 +201,35 @@ export default function Navbar({
 
   return (
     <>
-      <header className="h-14 border-b border-zinc-800 bg-[#18181c]/90 backdrop-blur sticky top-0 z-40 px-4 sm:px-6 flex items-center justify-between gap-3">
+      <header className="h-14 border-b border-border bg-background/95 backdrop-blur sticky top-0 z-40 px-4 sm:px-6 flex items-center justify-between gap-3">
         {/* Left Brand */}
         <div className="flex items-center gap-3 shrink-0">
-          <div className="h-8 w-8 rounded-lg bg-zinc-900 border border-zinc-700 flex items-center justify-center">
+          <div className="h-8 w-8 rounded-md bg-muted border border-border flex items-center justify-center">
             {user?.is_superadmin ? (
-              <ShieldAlert className="h-4 w-4 text-zinc-300" />
+              <ShieldAlert className="h-4 w-4 text-foreground" />
             ) : currentHotel ? (
-              <Building2 className="h-4 w-4 text-zinc-300" />
+              <Building2 className="h-4 w-4 text-foreground" />
             ) : (
-              <ShieldCheck className="h-4 w-4 text-zinc-300" />
+              <ShieldCheck className="h-4 w-4 text-foreground" />
             )}
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-sm font-bold text-white tracking-tight">
+              <span className="text-sm font-semibold text-foreground tracking-tight">
                 {user?.is_superadmin
-                  ? 'SHMS Platform Operator Console'
+                  ? 'SHMS Operator Console'
                   : currentHotel
                   ? currentHotel.name
                   : companyName}
               </span>
-              <Badge variant="outline" className="text-zinc-300">
-                {user?.is_superadmin ? 'OPERATOR' : 'HOTEL PORTAL'}
+              <Badge variant="secondary">
+                {user?.is_superadmin ? 'Operator' : 'Hotel Portal'}
               </Badge>
             </div>
-            <div className="text-[10px] text-zinc-400">
+            <div className="text-xs text-muted-foreground hidden sm:block">
               {user?.is_superadmin
-                ? 'Hotel Tenants & Endpoint Provisioning Management'
-                : 'Dedicated Hotel Kitchen Fleet Management'}
+                ? 'Tenant & Endpoint Provisioning'
+                : 'Kitchen Fleet Management'}
             </div>
           </div>
         </div>
@@ -237,26 +237,26 @@ export default function Navbar({
         {/* Center: Navigation info */}
         <div className="hidden md:flex items-center gap-2">
           {user?.is_superadmin ? (
-            <div className="flex items-center gap-2 px-3 py-1 rounded-full bg-zinc-900 border border-zinc-800 text-xs">
-              <span className="h-1.5 w-1.5 rounded-full bg-zinc-400" />
-              <span className="text-zinc-300 font-medium">
-                {hotels.length} Hotel Organization{hotels.length === 1 ? '' : 's'} Managed
+            <div className="flex items-center gap-2 px-3 py-1 rounded-full bg-muted/60 border border-border text-xs">
+              <span className="h-1.5 w-1.5 rounded-full bg-muted-foreground" />
+              <span className="text-foreground font-medium">
+                {hotels.length} Hotel{hotels.length === 1 ? '' : 's'} Managed
               </span>
-              <span className="text-zinc-600">&bull;</span>
-              <span className="font-mono text-zinc-400 text-[11px]">{clock}</span>
+              <span className="text-muted-foreground">&bull;</span>
+              <span className="tabular-nums text-muted-foreground">{clock}</span>
             </div>
           ) : (
             hotelSlug && (
-              <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-zinc-900 border border-zinc-800 text-xs">
-                <span className="text-zinc-400 text-[11px]">Portal:</span>
-                <span className="font-mono text-zinc-200 font-semibold">/{hotelSlug}</span>
+              <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-muted/60 border border-border text-xs">
+                <span className="text-muted-foreground">Portal:</span>
+                <span className="font-medium text-foreground">/{hotelSlug}</span>
                 <button
                   onClick={copyVanityLink}
-                  className="p-1 rounded hover:bg-zinc-800 text-zinc-400 hover:text-white transition-colors"
+                  className="p-0.5 rounded hover:bg-accent text-muted-foreground hover:text-foreground transition-colors"
                   title="Copy hotel portal URL to clipboard"
                 >
                   {copiedVanity ? (
-                    <Check className="h-3 w-3 text-zinc-200" />
+                    <Check className="h-3 w-3 text-foreground" />
                   ) : (
                     <Copy className="h-3 w-3" />
                   )}
@@ -267,40 +267,35 @@ export default function Navbar({
 
           {/* Health Pill (Hotel Tenants Only) */}
           {!user?.is_superadmin && (
-            <div className="flex items-center gap-2 px-3 py-1 rounded-full bg-zinc-900 border border-zinc-800 text-xs">
-              <span className={`h-1.5 w-1.5 rounded-full ${online > 0 ? 'bg-emerald-500' : 'bg-zinc-600'}`} />
-              <span className="text-zinc-300 font-medium">
+            <div className="flex items-center gap-2 px-3 py-1 rounded-full bg-muted/60 border border-border text-xs">
+              <span className={`h-1.5 w-1.5 rounded-full ${online > 0 ? 'bg-emerald-500' : 'bg-muted-foreground'}`} />
+              <span className="text-foreground font-medium tabular-nums">
                 {online} of {total} Node{total === 1 ? '' : 's'} Online
               </span>
-              <span className="text-zinc-600">&bull;</span>
-              <span className="font-mono text-zinc-400 text-[11px]">{clock}</span>
+              <span className="text-muted-foreground">&bull;</span>
+              <span className="tabular-nums text-muted-foreground">{clock}</span>
             </div>
           )}
         </div>
 
         {/* Right User Actions */}
-        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+        <div className="flex items-center gap-2 shrink-0">
           {!user?.is_superadmin && (
             <>
-              <button
+              <Button
+                variant="outline"
+                size="sm"
                 onClick={copyOwnerId}
-                className="hidden xl:flex items-center gap-2 h-8 px-2.5 rounded-lg border border-zinc-800 bg-zinc-900 hover:bg-zinc-800 text-left transition-colors"
+                className="hidden xl:flex items-center gap-2 font-normal"
                 title={`Copy owner ID: ${ownerId}`}
               >
-                <div className="min-w-0">
-                  <div className="text-[9px] text-zinc-400 font-semibold truncate max-w-[150px]">
-                    {companyName}
-                  </div>
-                  <div className="text-[10px] font-mono text-zinc-200 truncate max-w-[150px]">
-                    {ownerId}
-                  </div>
-                </div>
+                <span className="text-xs text-muted-foreground truncate max-w-[140px]">{ownerId}</span>
                 {copied ? (
-                  <Check className="h-3.5 w-3.5 text-zinc-200" />
+                  <Check className="h-3.5 w-3.5 text-foreground" />
                 ) : (
-                  <Copy className="h-3.5 w-3.5 text-zinc-500" />
+                  <Copy className="h-3.5 w-3.5 text-muted-foreground" />
                 )}
-              </button>
+              </Button>
 
               <Button
                 variant="outline"
@@ -311,7 +306,7 @@ export default function Navbar({
                 }}
                 title="Generate a 6-digit PIN to pair a new kitchen edge server"
               >
-                <KeyRound className="h-3.5 w-3.5 text-zinc-400" />
+                <KeyRound className="h-3.5 w-3.5" />
                 <span className="hidden sm:inline">Pairing PIN</span>
               </Button>
 
@@ -325,7 +320,7 @@ export default function Navbar({
                 <Inbox className="h-3.5 w-3.5" />
                 <span className="hidden sm:inline">Approvals</span>
                 {pending.length > 0 && (
-                  <span className="absolute -top-1.5 -right-1.5 min-w-4 h-4 px-1 rounded-full bg-white text-zinc-950 text-[10px] font-bold flex items-center justify-center">
+                  <span className="absolute -top-1.5 -right-1.5 min-w-4 h-4 px-1 rounded-full bg-primary text-primary-foreground text-[10px] font-semibold tabular-nums flex items-center justify-center">
                     {pending.length}
                   </span>
                 )}
@@ -335,21 +330,18 @@ export default function Navbar({
 
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="ghost" size="sm" className="hidden sm:flex items-center gap-2 text-xs text-zinc-400 hover:text-white">
-                <UserCheck className="h-3.5 w-3.5 text-zinc-300" />
-                <span className="font-semibold text-zinc-200">
+              <Button variant="ghost" size="sm" className="hidden sm:flex items-center gap-2">
+                <UserCheck className="h-3.5 w-3.5" />
+                <span className="font-medium text-foreground">
                   {user?.username || user?.user || 'Admin'}
                 </span>
-                <Badge variant={user?.is_superadmin ? 'warning' : 'outline'}>
-                  {user?.is_superadmin ? 'OPERATOR' : 'HOTEL ADMIN'}
-                </Badge>
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-56">
               <DropdownMenuLabel>
                 <div>
-                  <div className="font-bold text-white">{user?.username || user?.user || 'Admin'}</div>
-                  <div className="text-[10px] text-zinc-400 font-normal">
+                  <div className="font-semibold text-foreground">{user?.username || user?.user || 'Admin'}</div>
+                  <div className="text-xs text-muted-foreground font-normal">
                     {user?.is_superadmin ? 'Service Platform Operator' : (currentHotel ? currentHotel.name : companyName)}
                   </div>
                 </div>
@@ -357,7 +349,7 @@ export default function Navbar({
               <DropdownMenuSeparator />
               {hotelSlug && (
                 <DropdownMenuItem onClick={copyVanityLink}>
-                  <Copy className="h-3.5 w-3.5 text-emerald-400" />
+                  <Copy className="h-3.5 w-3.5" />
                   <span>Copy Portal Link</span>
                 </DropdownMenuItem>
               )}
@@ -366,7 +358,7 @@ export default function Navbar({
                   setShowPairingModal(true);
                   if (!generatedCode) handleGeneratePairingCode();
                 }}>
-                  <KeyRound className="h-3.5 w-3.5 text-amber-400" />
+                  <KeyRound className="h-3.5 w-3.5" />
                   <span>Kitchen Pairing PIN</span>
                 </DropdownMenuItem>
               )}
@@ -390,57 +382,56 @@ export default function Navbar({
         </div>
       </header>
 
-      {/* Approvals Sheet (shadcn/ui) */}
+      {/* Approvals Sheet */}
       <Sheet open={showPending} onOpenChange={setShowPending}>
         <SheetContent side="right" className="flex flex-col w-full sm:max-w-md p-0">
-          <SheetHeader className="p-4 border-b border-zinc-800">
+          <SheetHeader className="p-4 border-b border-border">
             <div className="flex items-center justify-between">
               <div>
-                <SheetTitle className="text-sm font-bold text-white">Pending Edge Enrollments</SheetTitle>
-                <SheetDescription className="text-[11px] text-zinc-500">{companyName}</SheetDescription>
+                <SheetTitle>Pending Edge Enrollments</SheetTitle>
+                <SheetDescription>{companyName}</SheetDescription>
               </div>
-              <button
+              <Button
+                variant="outline"
+                size="icon-sm"
                 onClick={refreshPending}
-                className="h-8 w-8 rounded-lg border border-zinc-800 bg-zinc-900 hover:bg-zinc-800 text-zinc-400 flex items-center justify-center mr-6"
+                className="mr-6"
                 title="Refresh"
               >
                 <RefreshCw className={`h-3.5 w-3.5 ${loadingPending ? 'animate-spin' : ''}`} />
-              </button>
+              </Button>
             </div>
           </SheetHeader>
 
           <div className="flex-1 overflow-y-auto p-4 space-y-3">
             {pending.length === 0 ? (
-              <div className="text-center py-12 text-zinc-500 text-xs">
+              <div className="text-center py-12 text-muted-foreground text-xs">
                 No pending enrollment requests.
               </div>
             ) : (
               pending.map((edge) => (
                 <div
                   key={edge.request_id || edge.id}
-                  className="rounded-xl border border-zinc-800 bg-zinc-900/60 p-3 space-y-2"
+                  className="rounded-lg border border-border bg-card p-3.5 space-y-2.5"
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div>
-                      <div className="text-xs font-bold text-white">
+                      <div className="text-sm font-semibold text-foreground">
                         {edge.name || edge.kitchen_name}
                       </div>
-                      <div className="text-[11px] text-zinc-400">
+                      <div className="text-xs text-muted-foreground">
                         {edge.hotel_name} &bull; {edge.location || 'Unknown location'}
                       </div>
                     </div>
-                    <span className="px-1.5 py-0.5 rounded bg-amber-400/10 border border-amber-400/30 text-[10px] font-mono text-amber-300">
-                      PENDING
-                    </span>
+                    <Badge variant="warning">Pending</Badge>
                   </div>
-                  <div className="grid grid-cols-2 gap-2 text-[10px] font-mono text-zinc-400">
+                  <div className="grid grid-cols-2 gap-2 text-xs text-muted-foreground tabular-nums">
                     <div>ID: {edge.id}</div>
                     <div>PIN: {edge.pairing_pin || '—'}</div>
                     <div className="col-span-2 truncate">Request: {edge.request_id || edge.id}</div>
                   </div>
-                  <div className="grid grid-cols-2 gap-2">
+                  <div className="grid grid-cols-2 gap-2 pt-1">
                     <Button
-                      variant="emerald"
                       size="sm"
                       onClick={() => approveEnrollment(edge.request_id || edge.id)}
                     >
@@ -462,25 +453,25 @@ export default function Navbar({
         </SheetContent>
       </Sheet>
 
-      {/* Pairing Session Code Dialog (shadcn/ui) */}
+      {/* Pairing Session Code Dialog */}
       <Dialog open={showPairingModal} onOpenChange={setShowPairingModal}>
         <DialogContent className="sm:max-w-md">
-          <DialogHeader className="pb-3 border-b border-zinc-800">
+          <DialogHeader className="pb-3 border-b border-border">
             <div className="flex items-center gap-2">
-              <KeyRound className="h-5 w-5 text-amber-400" />
-              <DialogTitle className="text-sm font-bold text-white">Kitchen Pairing Session PIN</DialogTitle>
+              <KeyRound className="h-4 w-4 text-muted-foreground" />
+              <DialogTitle>Kitchen Pairing Session PIN</DialogTitle>
             </div>
-            <DialogDescription className="text-xs text-zinc-400 leading-relaxed pt-1">
-              Generate a 6-digit session PIN to share with a kitchen edge computer. When entered in the Edge Server's connection modal, it immediately links and auto-approves under this hotel.
+            <DialogDescription className="pt-1">
+              Generate a 6-digit session PIN to share with a kitchen edge computer. When entered in the Edge Server&apos;s connection modal, it immediately links and auto-approves under this hotel.
             </DialogDescription>
           </DialogHeader>
 
           {generatedCode ? (
-            <div className="bg-zinc-900 border border-amber-500/30 rounded-xl p-4 text-center space-y-3">
-              <span className="text-[10px] font-mono uppercase tracking-wider text-amber-400/80">
+            <div className="bg-muted/50 border border-border rounded-lg p-4 text-center space-y-3">
+              <span className="text-xs font-medium text-muted-foreground">
                 Active 6-Digit Pairing PIN
               </span>
-              <div className="text-3xl font-mono font-bold tracking-widest text-amber-300">
+              <div className="text-3xl font-bold tracking-widest text-foreground tabular-nums">
                 {generatedCode.code}
               </div>
               <div className="text-[11px] text-zinc-400">

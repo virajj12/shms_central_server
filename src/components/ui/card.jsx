@@ -3,12 +3,12 @@ import { cva } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const cardVariants = cva(
-  "group/card flex flex-col overflow-hidden rounded-2xl border border-zinc-800/80 bg-[#18181c] text-zinc-100 shadow-sm transition-all duration-200",
+  "group/card flex flex-col rounded-xl border border-border bg-card text-card-foreground shadow-sm transition-colors",
   {
     variants: {
       size: {
-        default: "gap-4 p-5",
-        sm: "gap-3 p-4 text-xs",
+        default: "gap-4 p-6",
+        sm: "gap-3 p-4",
       },
     },
     defaultVariants: {
@@ -39,20 +39,20 @@ const CardHeader = React.forwardRef(({ className, ...props }, ref) => (
 CardHeader.displayName = "CardHeader";
 
 const CardTitle = React.forwardRef(({ className, ...props }, ref) => (
-  <div
+  <h3
     ref={ref}
     data-slot="card-title"
-    className={cn("text-base font-semibold leading-none tracking-tight text-white", className)}
+    className={cn("font-semibold leading-none tracking-tight text-foreground", className)}
     {...props}
   />
 ));
 CardTitle.displayName = "CardTitle";
 
 const CardDescription = React.forwardRef(({ className, ...props }, ref) => (
-  <div
+  <p
     ref={ref}
     data-slot="card-description"
-    className={cn("text-xs text-zinc-400", className)}
+    className={cn("text-xs text-muted-foreground leading-relaxed", className)}
     {...props}
   />
 ));
@@ -82,7 +82,7 @@ const CardFooter = React.forwardRef(({ className, ...props }, ref) => (
   <div
     ref={ref}
     data-slot="card-footer"
-    className={cn("flex items-center pt-2 text-xs text-zinc-400", className)}
+    className={cn("flex items-center pt-2", className)}
     {...props}
   />
 ));
@@ -93,7 +93,7 @@ export {
   CardHeader,
   CardFooter,
   CardTitle,
-  CardDescription,
   CardAction,
+  CardDescription,
   CardContent,
 };

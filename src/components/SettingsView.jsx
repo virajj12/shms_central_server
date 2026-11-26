@@ -87,8 +87,8 @@ export default function SettingsView() {
   return (
     <div className="max-w-3xl space-y-6">
       <div>
-        <h2 className="text-base font-bold text-white">Central System Settings</h2>
-        <p className="text-xs text-zinc-400">Configure global fleet parameters, notification webhooks, and App Password email delivery</p>
+        <h2 className="text-lg font-semibold tracking-tight text-foreground">Central System Settings</h2>
+        <p className="text-sm text-muted-foreground">Configure global fleet parameters, notification webhooks, and App Password email delivery</p>
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-6">
@@ -106,11 +106,11 @@ export default function SettingsView() {
         {/* Global Monitoring Section */}
         <Card className="p-6 space-y-4">
           <CardHeader className="p-0 space-y-1">
-            <CardTitle className="text-sm font-bold text-white flex items-center gap-2">
-              <ShieldCheck className="h-4 w-4 text-zinc-300" />
+            <CardTitle className="text-base flex items-center gap-2">
+              <ShieldCheck className="h-4 w-4 text-muted-foreground" />
               <span>Fleet Alerts &amp; Heartbeat Thresholds</span>
             </CardTitle>
-            <CardDescription className="text-xs text-zinc-400">
+            <CardDescription>
               Control edge device connectivity timeouts and notification channels
             </CardDescription>
           </CardHeader>
@@ -124,9 +124,8 @@ export default function SettingsView() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="central-alerts@smart-hotel.com"
-                className="font-mono"
               />
-              <p className="text-[10px] text-zinc-500">Receives enterprise-wide critical pest and hygiene alert summaries.</p>
+              <p className="text-xs text-muted-foreground">Receives enterprise-wide critical pest and hygiene alert summaries.</p>
             </div>
 
             <div className="space-y-1.5">
@@ -137,9 +136,8 @@ export default function SettingsView() {
                 value={webhook}
                 onChange={(e) => setWebhook(e.target.value)}
                 placeholder="https://hooks.slack.com/services/..."
-                className="font-mono"
               />
-              <p className="text-[10px] text-zinc-500">Live JSON payload broadcast for confirmed fleet violations.</p>
+              <p className="text-xs text-muted-foreground">Live JSON payload broadcast for confirmed fleet violations.</p>
             </div>
 
             <div className="space-y-1.5">
@@ -151,9 +149,9 @@ export default function SettingsView() {
                 onChange={(e) => setTimeoutVal(e.target.value)}
                 min="10"
                 max="300"
-                className="font-mono"
+                className="tabular-nums"
               />
-              <p className="text-[10px] text-zinc-500">Mark an edge device offline if no heartbeat is received within this window.</p>
+              <p className="text-xs text-muted-foreground">Mark an edge device offline if no heartbeat is received within this window.</p>
             </div>
           </CardContent>
         </Card>
@@ -161,16 +159,16 @@ export default function SettingsView() {
         {/* SMTP App Password Email Service Section */}
         <Card className="p-6 space-y-4">
           <CardHeader className="p-0 space-y-1">
-            <div className="flex items-center justify-between">
-              <CardTitle className="text-sm font-bold text-white flex items-center gap-2">
-                <Mail className="h-4 w-4 text-zinc-300" />
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <CardTitle className="text-base flex items-center gap-2">
+                <Mail className="h-4 w-4 text-muted-foreground" />
                 <span>Email Service &amp; Google App Password (SMTP)</span>
               </CardTitle>
-              <span className="text-[10px] px-2 py-0.5 rounded bg-zinc-900 border border-zinc-800 text-zinc-400 font-mono">
-                For Hotel "Forgot Password" OTPs
+              <span className="text-xs px-2 py-0.5 rounded-md bg-muted border border-border text-muted-foreground">
+                For Hotel &quot;Forgot Password&quot; OTPs
               </span>
             </div>
-            <CardDescription className="text-xs text-zinc-400 leading-relaxed">
+            <CardDescription>
               Configure your service provider email and App Password (e.g., Google 16-character App Password). Hotel owners will receive password reset verification OTPs from this sender.
             </CardDescription>
           </CardHeader>
@@ -185,7 +183,6 @@ export default function SettingsView() {
                   value={smtpHost}
                   onChange={(e) => setSmtpHost(e.target.value)}
                   placeholder="smtp.gmail.com"
-                  className="font-mono"
                 />
               </div>
 
@@ -197,7 +194,7 @@ export default function SettingsView() {
                   value={smtpPort}
                   onChange={(e) => setSmtpPort(e.target.value)}
                   placeholder="465"
-                  className="font-mono"
+                  className="tabular-nums"
                 />
               </div>
             </div>
@@ -211,7 +208,6 @@ export default function SettingsView() {
                   value={smtpUser}
                   onChange={(e) => setSmtpUser(e.target.value)}
                   placeholder="company.service@gmail.com"
-                  className="font-mono"
                 />
               </div>
 
@@ -223,9 +219,8 @@ export default function SettingsView() {
                   value={smtpPass}
                   onChange={(e) => setSmtpPass(e.target.value)}
                   placeholder="abcd efgh ijkl mnop"
-                  className="font-mono"
                 />
-                <span className="text-[10px] text-zinc-500 mt-0.5 block">
+                <span className="text-xs text-muted-foreground mt-0.5 block">
                   Generated under Google Account &rarr; Security &rarr; App Passwords.
                 </span>
               </div>
@@ -264,9 +259,8 @@ export default function SettingsView() {
                 size="sm"
                 onClick={handleTestEmail}
                 disabled={testingEmail || !smtpUser}
-                className="gap-1.5"
               >
-                {testingEmail ? <Loader2 className="h-3 w-3 animate-spin" /> : <Send className="h-3 w-3" />}
+                {testingEmail ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Send className="h-3.5 w-3.5" />}
                 <span>{testingEmail ? 'Sending Test...' : 'Send Test Email'}</span>
               </Button>
             </div>
@@ -275,12 +269,7 @@ export default function SettingsView() {
 
         {/* Save Button */}
         <div>
-          <Button
-            type="submit"
-            disabled={saving}
-            size="default"
-            className="bg-white hover:bg-zinc-200 text-zinc-950 font-bold"
-          >
+          <Button type="submit" disabled={saving}>
             {saving ? 'Saving...' : 'Save All Settings'}
           </Button>
         </div>

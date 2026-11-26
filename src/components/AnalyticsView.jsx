@@ -112,30 +112,21 @@ export default function AnalyticsView({ analytics = {} }) {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="text-base font-bold text-white">Enterprise Fleet Compliance & Risk Analytics</h2>
-          <p className="text-xs text-zinc-400">Cross-branch incident trends, hourly vulnerability mapping, and compliance scoring</p>
+          <h2 className="text-lg font-semibold tracking-tight text-foreground">Compliance &amp; Risk Analytics</h2>
+          <p className="text-sm text-muted-foreground">Cross-branch incident trends, hourly vulnerability mapping, and compliance scoring</p>
         </div>
 
         <div className="flex items-center gap-2">
           <Button variant="outline" size="sm" asChild>
-            <a
-              href="/api/fleet/export/pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-1.5"
-            >
+            <a href="/api/fleet/export/pdf" target="_blank" rel="noopener noreferrer">
               <FileText className="h-3.5 w-3.5" />
               <span>Audit Certificate (PDF)</span>
             </a>
           </Button>
           <Button variant="outline" size="sm" asChild>
-            <a
-              href="/api/fleet/export/csv"
-              download
-              className="flex items-center gap-1.5"
-            >
+            <a href="/api/fleet/export/csv" download>
               <FileSpreadsheet className="h-3.5 w-3.5" />
               <span>Export Fleet CSV</span>
             </a>
@@ -145,35 +136,35 @@ export default function AnalyticsView({ analytics = {} }) {
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         {/* 7-Day Trend Chart */}
-        <Card className="p-4 flex flex-col h-80">
-          <CardHeader className="flex-row items-center justify-between p-0 mb-2 space-y-0">
-            <CardTitle className="text-xs font-bold text-white">7-Day Incident Trend</CardTitle>
-            <CardDescription className="text-[10px] text-zinc-500 font-mono">Daily Violations</CardDescription>
+        <Card className="p-5 flex flex-col h-80 gap-3">
+          <CardHeader className="flex-row items-center justify-between space-y-0">
+            <CardTitle className="text-sm">7-Day Incident Trend</CardTitle>
+            <CardDescription>Daily Violations</CardDescription>
           </CardHeader>
-          <CardContent className="p-0 flex-1 relative">
+          <CardContent className="flex-1 relative min-h-0">
             <canvas ref={chartDailyRef}></canvas>
           </CardContent>
         </Card>
 
         {/* 24-Hour Peak Risk Chart */}
-        <Card className="p-4 flex flex-col h-80">
-          <CardHeader className="flex-row items-center justify-between p-0 mb-2 space-y-0">
-            <CardTitle className="text-xs font-bold text-white">24-Hour Peak Incursion Vulnerability</CardTitle>
-            <CardDescription className="text-[10px] text-zinc-500 font-mono">Hour of Day (24h)</CardDescription>
+        <Card className="p-5 flex flex-col h-80 gap-3">
+          <CardHeader className="flex-row items-center justify-between space-y-0">
+            <CardTitle className="text-sm">24-Hour Peak Vulnerability</CardTitle>
+            <CardDescription>Hour of Day (24h)</CardDescription>
           </CardHeader>
-          <CardContent className="p-0 flex-1 relative">
+          <CardContent className="flex-1 relative min-h-0">
             <canvas ref={chartHourlyRef}></canvas>
           </CardContent>
         </Card>
       </div>
 
       {/* Branch Risk Ranking Leaderboard */}
-      <Card className="p-5">
-        <CardHeader className="flex-row items-center justify-between p-0 mb-3 space-y-0">
-          <CardTitle className="text-xs font-bold text-white">Hotel Branch Risk Ranking</CardTitle>
-          <CardDescription className="text-[10px] text-zinc-500">Ranked by total compliance infractions</CardDescription>
+      <Card className="p-5 gap-4">
+        <CardHeader className="flex-row items-center justify-between space-y-0">
+          <CardTitle className="text-sm">Hotel Branch Risk Ranking</CardTitle>
+          <CardDescription>Ranked by total compliance infractions</CardDescription>
         </CardHeader>
-        <CardContent className="p-0">
+        <CardContent>
           <Table>
             <TableHeader>
               <TableRow>
@@ -186,20 +177,20 @@ export default function AnalyticsView({ analytics = {} }) {
             <TableBody>
               {ranking.length === 0 ? (
                 <TableRow>
-                  <TableCell colSpan={4} className="text-center py-6 text-zinc-500">
+                  <TableCell colSpan={4} className="text-center py-6 text-muted-foreground">
                     No branch incidents recorded yet.
                   </TableCell>
                 </TableRow>
               ) : (
                 ranking.map((r, idx) => (
                   <TableRow key={r.hotel_name || idx}>
-                    <TableCell className="font-semibold text-white flex items-center gap-2">
-                      <span className="text-[10px] text-zinc-500 font-mono">#{idx + 1}</span>
+                    <TableCell className="font-medium text-foreground flex items-center gap-2">
+                      <span className="text-xs text-muted-foreground tabular-nums">#{idx + 1}</span>
                       <span>{r.hotel_name}</span>
                     </TableCell>
-                    <TableCell className={`font-mono font-bold ${r.pests > 0 ? 'text-rose-400' : 'text-zinc-400'}`}>{r.pests}</TableCell>
-                    <TableCell className={`font-mono font-bold ${r.hygiene > 0 ? 'text-amber-400' : 'text-zinc-400'}`}>{r.hygiene}</TableCell>
-                    <TableCell className="font-mono font-bold text-white">{r.total_violations}</TableCell>
+                    <TableCell className={`font-semibold tabular-nums ${r.pests > 0 ? 'text-rose-400' : 'text-muted-foreground'}`}>{r.pests}</TableCell>
+                    <TableCell className={`font-semibold tabular-nums ${r.hygiene > 0 ? 'text-amber-300' : 'text-muted-foreground'}`}>{r.hygiene}</TableCell>
+                    <TableCell className="font-semibold tabular-nums text-foreground">{r.total_violations}</TableCell>
                   </TableRow>
                 ))
               )}
