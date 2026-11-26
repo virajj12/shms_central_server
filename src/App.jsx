@@ -442,7 +442,7 @@ export default function App() {
       />
 
       {/* Secondary Tab Bar — Responsive segmented control */}
-      <div className="border-b border-border bg-background/80 px-3 sm:px-6 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+      <div className="border-b border-border bg-background/80 px-3 sm:px-6 py-2.5 flex items-center justify-between gap-3">
         <Tabs
           value={activeTab === 'hotels' && !currentUser.is_superadmin ? 'nodes' : activeTab}
           onValueChange={(val) => {
@@ -451,35 +451,40 @@ export default function App() {
               api.getAnalytics().then(setAnalytics).catch(console.error);
             }
           }}
-          className="w-full sm:w-auto overflow-x-auto"
+          className="w-full sm:w-auto"
         >
-          <TabsList className="w-max sm:w-auto justify-start">
+          <TabsList className={`w-full sm:w-auto grid ${currentUser.is_superadmin ? 'grid-cols-2' : 'grid-cols-3'} sm:inline-flex`}>
             {currentUser.is_superadmin ? (
               <>
-                <TabsTrigger value="hotels" className="gap-2">
-                  <Building2 className="h-3.5 w-3.5" />
-                  <span>Hotels &amp; Endpoints</span>
+                <TabsTrigger value="hotels" className="gap-1.5 sm:gap-2 px-2 sm:px-3">
+                  <Building2 className="h-3.5 w-3.5 shrink-0" />
+                  <span className="sm:hidden">Hotels</span>
+                  <span className="hidden sm:inline">Hotels &amp; Endpoints</span>
                 </TabsTrigger>
-                <TabsTrigger value="settings" className="gap-2">
-                  <Settings className="h-3.5 w-3.5" />
-                  <span>Platform Settings &amp; SMTP</span>
+                <TabsTrigger value="settings" className="gap-1.5 sm:gap-2 px-2 sm:px-3">
+                  <Settings className="h-3.5 w-3.5 shrink-0" />
+                  <span className="sm:hidden">Settings</span>
+                  <span className="hidden sm:inline">Platform Settings &amp; SMTP</span>
                 </TabsTrigger>
               </>
             ) : (
               <>
-                <TabsTrigger value="nodes" className="gap-2">
-                  <Server className="h-3.5 w-3.5" />
-                  <span>
+                <TabsTrigger value="nodes" className="gap-1.5 sm:gap-2 px-2 sm:px-3">
+                  <Server className="h-3.5 w-3.5 shrink-0" />
+                  <span className="sm:hidden">Branches</span>
+                  <span className="hidden sm:inline">
                     {currentHotelPortal ? `${currentHotelPortal.name} Branches` : 'Edge Kitchen Nodes'}
                   </span>
                 </TabsTrigger>
-                <TabsTrigger value="evidence" className="gap-2">
-                  <ImageIcon className="h-3.5 w-3.5" />
-                  <span>Evidence Vault</span>
+                <TabsTrigger value="evidence" className="gap-1.5 sm:gap-2 px-2 sm:px-3">
+                  <ImageIcon className="h-3.5 w-3.5 shrink-0" />
+                  <span className="sm:hidden">Evidence</span>
+                  <span className="hidden sm:inline">Evidence Vault</span>
                 </TabsTrigger>
-                <TabsTrigger value="analytics" className="gap-2">
-                  <BarChart3 className="h-3.5 w-3.5" />
-                  <span>Compliance &amp; Analytics</span>
+                <TabsTrigger value="analytics" className="gap-1.5 sm:gap-2 px-2 sm:px-3">
+                  <BarChart3 className="h-3.5 w-3.5 shrink-0" />
+                  <span className="sm:hidden">Analytics</span>
+                  <span className="hidden sm:inline">Compliance &amp; Analytics</span>
                 </TabsTrigger>
               </>
             )}
@@ -487,10 +492,10 @@ export default function App() {
         </Tabs>
 
         {!currentUser.is_superadmin && (
-          <Button variant="outline" size="sm" asChild>
+          <Button variant="outline" size="sm" asChild className="hidden sm:inline-flex shrink-0">
             <a href="/api/fleet/export/csv" download>
               <FileSpreadsheet className="h-3.5 w-3.5" />
-              <span className="hidden sm:inline">Export Hotel CSV</span>
+              <span>Export Hotel CSV</span>
             </a>
           </Button>
         )}
@@ -500,7 +505,7 @@ export default function App() {
       {!currentUser.is_superadmin && <KpiStrip overview={overview} />}
 
       {/* Main Tab Content */}
-      <main className="flex-1 p-4 sm:p-6 overflow-y-auto">
+      <main className="flex-1 p-3 sm:p-6 overflow-y-auto">
         {currentUser.is_superadmin ? (
           <>
             {activeTab === 'settings' ? (
@@ -517,19 +522,25 @@ export default function App() {
             {/* Nodes Grid */}
             {activeTab === 'nodes' && (
               <div className="space-y-4">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <h2 className="text-lg font-semibold tracking-tight text-foreground">
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                  <div className="min-w-0">
+                    <h2 className="text-base sm:text-lg font-semibold tracking-tight text-foreground">
                       {currentHotelPortal
                         ? `${currentHotelPortal.name} — Kitchen Branches`
                         : 'Deployed Hotel Edge Devices'}
                     </h2>
-                    <p className="text-sm text-muted-foreground">
+                    <p className="text-xs sm:text-sm text-muted-foreground">
                       {currentHotelPortal
                         ? `Live camera feeds, telemetry, and remote management for ${currentHotelPortal.name}`
                         : 'Live health, telemetry, and remote management across your kitchens'}
                     </p>
                   </div>
+                  <Button variant="outline" size="xs" asChild className="sm:hidden shrink-0">
+                    <a href="/api/fleet/export/csv" download>
+                      <FileSpreadsheet className="h-3.5 w-3.5" />
+                      <span>Export CSV</span>
+                    </a>
+                  </Button>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">

@@ -385,17 +385,17 @@ export default function Navbar({
       {/* Approvals Sheet */}
       <Sheet open={showPending} onOpenChange={setShowPending}>
         <SheetContent side="right" className="flex flex-col w-full sm:max-w-md p-0">
-          <SheetHeader className="p-4 border-b border-border">
-            <div className="flex items-center justify-between">
-              <div>
-                <SheetTitle>Pending Edge Enrollments</SheetTitle>
-                <SheetDescription>{companyName}</SheetDescription>
+          <SheetHeader className="p-4 border-b border-border text-left space-y-0">
+            <div className="flex items-center justify-between gap-3 pr-8">
+              <div className="min-w-0">
+                <SheetTitle className="text-sm sm:text-base">Pending Edge Enrollments</SheetTitle>
+                <SheetDescription className="truncate">{companyName}</SheetDescription>
               </div>
               <Button
                 variant="outline"
                 size="icon-sm"
                 onClick={refreshPending}
-                className="mr-6"
+                className="shrink-0"
                 title="Refresh"
               >
                 <RefreshCw className={`h-3.5 w-3.5 ${loadingPending ? 'animate-spin' : ''}`} />
