@@ -136,7 +136,7 @@ export default function AnalyticsView({ analytics = {} }) {
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         {/* 7-Day Trend Chart */}
-        <Card className="p-5 flex flex-col h-80 gap-3">
+        <Card className="p-4 sm:p-5 flex flex-col h-64 sm:h-80 gap-3">
           <CardHeader className="flex-row items-center justify-between space-y-0">
             <CardTitle className="text-sm">7-Day Incident Trend</CardTitle>
             <CardDescription>Daily Violations</CardDescription>
@@ -147,7 +147,7 @@ export default function AnalyticsView({ analytics = {} }) {
         </Card>
 
         {/* 24-Hour Peak Risk Chart */}
-        <Card className="p-5 flex flex-col h-80 gap-3">
+        <Card className="p-4 sm:p-5 flex flex-col h-64 sm:h-80 gap-3">
           <CardHeader className="flex-row items-center justify-between space-y-0">
             <CardTitle className="text-sm">24-Hour Peak Vulnerability</CardTitle>
             <CardDescription>Hour of Day (24h)</CardDescription>

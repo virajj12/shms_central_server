@@ -60,8 +60,8 @@ export default function NodeCard({
 
         <CardContent className="space-y-3">
           {/* Telemetry Row */}
-          <div className="grid grid-cols-3 gap-3 p-3 rounded-lg bg-muted/40 border border-border text-xs">
-            <div className="min-w-0">
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 p-3 rounded-lg bg-muted/40 border border-border text-xs">
+            <div className="col-span-2 sm:col-span-1 min-w-0">
               <span className="text-muted-foreground block text-[11px]">Session ID</span>
               <div className="flex items-center gap-1 mt-0.5">
                 <span className="font-medium text-foreground truncate block tabular-nums" title={node.id}>
@@ -139,7 +139,7 @@ export default function NodeCard({
       </div>
 
       {/* Action Toolbar */}
-      <CardFooter className="mt-4 pt-4 border-t border-border flex items-center justify-between gap-2">
+      <CardFooter className="mt-4 pt-4 border-t border-border flex flex-wrap items-center justify-between gap-2">
         {isPending ? (
           <Button
             className="flex-1"

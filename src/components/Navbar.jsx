@@ -201,10 +201,10 @@ export default function Navbar({
 
   return (
     <>
-      <header className="h-14 border-b border-border bg-background/95 backdrop-blur sticky top-0 z-40 px-4 sm:px-6 flex items-center justify-between gap-3">
+      <header className="min-h-14 py-2 border-b border-border bg-background/95 backdrop-blur sticky top-0 z-40 px-3 sm:px-6 flex items-center justify-between gap-2 sm:gap-3">
         {/* Left Brand */}
-        <div className="flex items-center gap-3 shrink-0">
-          <div className="h-8 w-8 rounded-md bg-muted border border-border flex items-center justify-center">
+        <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
+          <div className="h-8 w-8 rounded-md bg-muted border border-border flex items-center justify-center shrink-0">
             {user?.is_superadmin ? (
               <ShieldAlert className="h-4 w-4 text-foreground" />
             ) : currentHotel ? (
@@ -213,20 +213,20 @@ export default function Navbar({
               <ShieldCheck className="h-4 w-4 text-foreground" />
             )}
           </div>
-          <div>
-            <div className="flex items-center gap-2">
-              <span className="text-sm font-semibold text-foreground tracking-tight">
+          <div className="min-w-0">
+            <div className="flex items-center gap-2 min-w-0">
+              <span className="text-sm font-semibold text-foreground tracking-tight truncate">
                 {user?.is_superadmin
-                  ? 'SHMS Operator Console'
+                  ? 'SHMS Operator'
                   : currentHotel
                   ? currentHotel.name
                   : companyName}
               </span>
-              <Badge variant="secondary">
-                {user?.is_superadmin ? 'Operator' : 'Hotel Portal'}
+              <Badge variant="secondary" className="hidden xs:inline-flex shrink-0">
+                {user?.is_superadmin ? 'Operator' : 'Hotel'}
               </Badge>
             </div>
-            <div className="text-xs text-muted-foreground hidden sm:block">
+            <div className="text-xs text-muted-foreground hidden sm:block truncate">
               {user?.is_superadmin
                 ? 'Tenant & Endpoint Provisioning'
                 : 'Kitchen Fleet Management'}

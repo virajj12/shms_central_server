@@ -441,8 +441,8 @@ export default function App() {
         currentHotel={currentHotelPortal}
       />
 
-      {/* Secondary Tab Bar — Authentic shadcn segmented control */}
-      <div className="border-b border-border bg-background/80 px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
+      {/* Secondary Tab Bar — Responsive segmented control */}
+      <div className="border-b border-border bg-background/80 px-3 sm:px-6 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
         <Tabs
           value={activeTab === 'hotels' && !currentUser.is_superadmin ? 'nodes' : activeTab}
           onValueChange={(val) => {
@@ -451,8 +451,9 @@ export default function App() {
               api.getAnalytics().then(setAnalytics).catch(console.error);
             }
           }}
+          className="w-full sm:w-auto overflow-x-auto"
         >
-          <TabsList className="overflow-x-auto max-w-full justify-start">
+          <TabsList className="w-max sm:w-auto justify-start">
             {currentUser.is_superadmin ? (
               <>
                 <TabsTrigger value="hotels" className="gap-2">

@@ -69,10 +69,10 @@ export default function EvidenceVault({ hotels = [], onViolationsChanged, ownerI
           <p className="text-sm text-muted-foreground">High-resolution frames captured during confirmed AMFV violations</p>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-col sm:flex-row sm:items-center gap-2 w-full sm:w-auto">
           {/* Hotel Filter */}
           <Select value={selectedHotel} onValueChange={setSelectedHotel}>
-            <SelectTrigger className="w-[180px] h-9">
+            <SelectTrigger className="w-full sm:w-[180px] h-9">
               <SelectValue placeholder="All Hotel Branches" />
             </SelectTrigger>
             <SelectContent>
@@ -84,8 +84,8 @@ export default function EvidenceVault({ hotels = [], onViolationsChanged, ownerI
           </Select>
 
           {/* Category Tabs */}
-          <Tabs value={categoryFilter} onValueChange={setCategoryFilter}>
-            <TabsList>
+          <Tabs value={categoryFilter} onValueChange={setCategoryFilter} className="w-full sm:w-auto">
+            <TabsList className="w-full sm:w-auto grid grid-cols-3 sm:inline-flex">
               <TabsTrigger value="all">All</TabsTrigger>
               <TabsTrigger value="pest">Pest</TabsTrigger>
               <TabsTrigger value="hygiene">Hygiene</TabsTrigger>

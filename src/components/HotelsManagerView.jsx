@@ -530,8 +530,8 @@ export default function HotelsManagerView({
               <Label htmlFor="hotel-slug">
                 Vanity URL Slug
               </Label>
-              <div className="flex items-center gap-1.5">
-                <span className="text-muted-foreground text-xs select-none">{originUrl}/</span>
+              <div className="flex flex-col sm:flex-row sm:items-center gap-1.5">
+                <span className="text-muted-foreground text-xs select-none truncate max-w-full">{originUrl}/</span>
                 <Input
                   id="hotel-slug"
                   type="text"
@@ -553,7 +553,7 @@ export default function HotelsManagerView({
               </span>
             </div>
 
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div className="space-y-1.5">
                 <Label htmlFor="admin-username">
                   Hotel Admin Username
@@ -593,7 +593,7 @@ export default function HotelsManagerView({
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div className="space-y-1.5">
                 <Label htmlFor="contact-email">
                   Contact Email (Optional)
