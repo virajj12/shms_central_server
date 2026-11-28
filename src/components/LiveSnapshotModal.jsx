@@ -34,7 +34,13 @@ export default function LiveSnapshotModal({ isOpen, onClose, node }) {
       setMeta(null);
       try {
         const result = await api.requestSnapshot(node.id, cameraId || null);
-        setImage(`data:image/jpeg;base64,${result.image_base64}`);
+        const imgSrc = result.image_base64
+          ? `data:image/jpeg;base64,${result.image_base64}`
+          : (result.snapshot_url || '');
+        if (!imgSrc) {
+          throw new Error('Edge returned an empty snapshot');
+        }
+        setImage(imgSrc);
         setMeta(result);
       } catch (err) {
         setError(err.message);

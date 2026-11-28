@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { ShieldCheck, ZoomIn, Check } from 'lucide-react';
+import { ShieldCheck, ZoomIn, RefreshCw } from 'lucide-react';
 import { api } from '../services/api';
 import { Card, CardContent } from '@/components/ui/card';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -91,6 +91,17 @@ export default function EvidenceVault({ hotels = [], onViolationsChanged, ownerI
               <TabsTrigger value="hygiene">Hygiene</TabsTrigger>
             </TabsList>
           </Tabs>
+
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={fetchViolations}
+            className="h-9"
+            title="Refresh evidence snapshots"
+          >
+            <RefreshCw className="h-3.5 w-3.5" />
+            <span>Refresh</span>
+          </Button>
         </div>
       </div>
 

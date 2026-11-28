@@ -525,7 +525,7 @@ app.post('/api/fleet/nodes/:id/trigger_sync', requireHotelTenant, async (req, re
 
 /**
  * On-demand live snapshot request (Hotel Owner Only)
- * Queues 'capture_snapshot' command in edge_commands and awaits the reply (up to 7 seconds).
+ * Queues 'capture_snapshot' command in edge_commands and awaits the reply (up to 18 seconds).
  */
 app.post('/api/fleet/nodes/:id/request_snapshot', requireHotelTenant, async (req, res) => {
   try {
@@ -541,13 +541,13 @@ app.post('/api/fleet/nodes/:id/request_snapshot', requireHotelTenant, async (req
     const command = await db.queueNodeCommand(edgeId, 'capture_snapshot', { camera_id });
     const commandId = command.id;
 
-    // Await completion (poll DB every 500ms for up to 8 seconds)
+    // Await completion (poll DB every 400ms for up to 18 seconds; vercel maxDuration=30)
     const startTime = Date.now();
     let completed = false;
     let finalCommand = null;
 
-    while (Date.now() - startTime < 8000) {
-      await new Promise((r) => setTimeout(r, 500));
+    while (Date.now() - startTime < 18000) {
+      await new Promise((r) => setTimeout(r, 400));
       finalCommand = await db.getCommand(commandId);
       if (finalCommand && (finalCommand.status === 'completed' || finalCommand.status === 'failed')) {
         completed = true;
@@ -557,7 +557,7 @@ app.post('/api/fleet/nodes/:id/request_snapshot', requireHotelTenant, async (req
 
     if (!completed || !finalCommand) {
       return res.status(504).json({
-        detail: 'Edge appliance did not respond with snapshot within 8 seconds. Node may be offline or polling delayed.',
+        detail: 'Edge appliance did not respond with snapshot within 18 seconds. Node may be offline or busy.',
       });
     }
 
@@ -565,14 +565,24 @@ app.post('/api/fleet/nodes/:id/request_snapshot', requireHotelTenant, async (req
       return res.status(502).json({ detail: finalCommand.error_message || 'Snapshot capture failed' });
     }
 
-    db.logAudit(req.user.sub, 'REQUEST_SNAPSHOT', edgeId, `Camera: ${camera_id || 'auto'}`);
+    if (!finalCommand.result_b64 && !finalCommand.result_url) {
+      return res.status(502).json({ detail: 'Edge returned an empty snapshot response' });
+    }
+
+    const resolvedCamId = finalCommand.payload?.camera_id || camera_id;
+    const matchedCam = (node.cameras || []).find((c) => c.id === resolvedCamId);
+    const resolvedCamName = finalCommand.payload?.camera_name || matchedCam?.name || resolvedCamId || 'Camera';
+
+    db.logAudit(req.user.sub, 'REQUEST_SNAPSHOT', edgeId, `Camera: ${resolvedCamId || 'auto'}`);
 
     return res.json({
       success: true,
       edge_id: edgeId,
-      camera_id: camera_id,
+      camera_id: resolvedCamId,
+      camera_name: resolvedCamName,
       image_base64: finalCommand.result_b64 || '',
       snapshot_url: finalCommand.result_url || '',
+      timestamp: finalCommand.completed_at,
       captured_at: finalCommand.completed_at,
     });
   } catch (err) {
@@ -755,9 +765,27 @@ app.post('/api/edge/poll', async (req, res) => {
 // Backward-compatibility alias for heartbeat
 app.post('/api/edge/heartbeat', async (req, res) => {
   try {
-    const { edge_id, telemetry, cameras, unsynced_incidents } = req.body || {};
-    const commands = await db.processHeartbeat(edge_id, telemetry, cameras, unsynced_incidents);
-    return res.json({ success: true, commands });
+    const { edge_id, auth_token, telemetry, cameras, unsynced_incidents } = req.body || {};
+    if (!edge_id) {
+      return res.status(400).json({ detail: 'edge_id is required' });
+    }
+    if (auth_token) {
+      const isValid = await db.verifyEdgeToken(edge_id, auth_token);
+      if (!isValid) {
+        return res.status(403).json({ detail: 'Invalid edge authentication token' });
+      }
+    }
+    const commands = await db.processHeartbeat(edge_id, telemetry || {}, cameras || [], unsynced_incidents || 0);
+    return res.json({
+      success: true,
+      commands: commands.map((c) => ({
+        id: c.id,
+        command: c.command,
+        payload: c.payload,
+        camera_id: c.payload?.camera_id,
+        created_at: c.created_at,
+      })),
+    });
   } catch (err) {
     return res.status(500).json({ detail: err.message });
   }
@@ -768,18 +796,39 @@ app.post('/api/edge/heartbeat', async (req, res) => {
  */
 app.post('/api/edge/command_reply', async (req, res) => {
   try {
-    const { command_id, status = 'completed', image_base64, snapshot_url, error_message } = req.body || {};
+    const {
+      command_id,
+      edge_id,
+      auth_token,
+      status = 'completed',
+      image_base64,
+      snapshot_url,
+      error_message,
+      camera_id,
+      camera_name,
+    } = req.body || {};
     if (!command_id) {
       return res.status(400).json({ detail: 'command_id is required' });
     }
 
-    // Update command in DB so request_snapshot endpoint returns immediately
+    if (edge_id && auth_token) {
+      const isValid = await db.verifyEdgeToken(edge_id, auth_token);
+      if (!isValid) {
+        return res.status(403).json({ detail: 'Invalid edge authentication token' });
+      }
+    }
+
+    const extraPayload = {};
+    if (camera_id) extraPayload.camera_id = camera_id;
+    if (camera_name) extraPayload.camera_name = camera_name;
+
     await db.replyNodeCommand(
       command_id,
       status,
       image_base64 || null,
       snapshot_url || null,
-      error_message || null
+      error_message || null,
+      Object.keys(extraPayload).length > 0 ? extraPayload : null
     );
 
     return res.json({ success: true, message: 'Command reply recorded' });
