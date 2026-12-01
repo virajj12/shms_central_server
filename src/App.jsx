@@ -6,6 +6,8 @@ import {
   Settings,
   ServerOff,
   FileSpreadsheet,
+  FileText,
+  FolderArchive,
   Building2,
   AlertTriangle,
   ArrowLeft,
@@ -492,13 +494,27 @@ export default function App() {
         </Tabs>
 
         {!currentUser.is_superadmin && (
-          <Button variant="outline" size="sm" asChild className="hidden sm:inline-flex shrink-0">
-            <a href="/api/fleet/export/csv" download>
-              <FileSpreadsheet className="h-3.5 w-3.5" />
-              <span className="md:hidden">Export CSV</span>
-              <span className="hidden md:inline">Export Hotel CSV</span>
-            </a>
-          </Button>
+          <div className="hidden sm:flex items-center gap-1.5 shrink-0">
+            <Button variant="outline" size="sm" asChild>
+              <a href="/api/fleet/export/csv" download>
+                <FileSpreadsheet className="h-3.5 w-3.5" />
+                <span className="md:hidden">CSV</span>
+                <span className="hidden md:inline">Export CSV</span>
+              </a>
+            </Button>
+            <Button variant="outline" size="sm" asChild>
+              <a href="/api/fleet/export/bundle" download title="Download CSV + violation snapshots ZIP">
+                <FolderArchive className="h-3.5 w-3.5" />
+                <span className="hidden md:inline">Evidence ZIP</span>
+              </a>
+            </Button>
+            <Button variant="outline" size="sm" asChild>
+              <a href="/api/fleet/export/pdf" target="_blank" rel="noopener noreferrer">
+                <FileText className="h-3.5 w-3.5" />
+                <span className="hidden md:inline">PDF</span>
+              </a>
+            </Button>
+          </div>
         )}
       </div>
 
@@ -536,12 +552,26 @@ export default function App() {
                         : 'Live health, telemetry, and remote management across your kitchens'}
                     </p>
                   </div>
-                  <Button variant="outline" size="xs" asChild className="sm:hidden shrink-0">
-                    <a href="/api/fleet/export/csv" download>
-                      <FileSpreadsheet className="h-3.5 w-3.5" />
-                      <span>Export CSV</span>
-                    </a>
-                  </Button>
+                  <div className="flex sm:hidden items-center gap-1.5 shrink-0">
+                    <Button variant="outline" size="xs" asChild>
+                      <a href="/api/fleet/export/csv" download>
+                        <FileSpreadsheet className="h-3.5 w-3.5" />
+                        <span>CSV</span>
+                      </a>
+                    </Button>
+                    <Button variant="outline" size="xs" asChild>
+                      <a href="/api/fleet/export/bundle" download>
+                        <FolderArchive className="h-3.5 w-3.5" />
+                        <span>ZIP</span>
+                      </a>
+                    </Button>
+                    <Button variant="outline" size="xs" asChild>
+                      <a href="/api/fleet/export/pdf" target="_blank" rel="noopener noreferrer">
+                        <FileText className="h-3.5 w-3.5" />
+                        <span>PDF</span>
+                      </a>
+                    </Button>
+                  </div>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">

@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import Chart from 'chart.js/auto';
-import { FileSpreadsheet, FileText } from 'lucide-react';
+import { FileSpreadsheet, FileText, FolderArchive } from 'lucide-react';
 import {
   Card,
   CardHeader,
@@ -118,7 +118,7 @@ export default function AnalyticsView({ analytics = {} }) {
           <p className="text-sm text-muted-foreground">Cross-branch incident trends, hourly vulnerability mapping, and compliance scoring</p>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <Button variant="outline" size="sm" asChild>
             <a href="/api/fleet/export/pdf" target="_blank" rel="noopener noreferrer">
               <FileText className="h-3.5 w-3.5" />
@@ -129,6 +129,12 @@ export default function AnalyticsView({ analytics = {} }) {
             <a href="/api/fleet/export/csv" download>
               <FileSpreadsheet className="h-3.5 w-3.5" />
               <span>Export Fleet CSV</span>
+            </a>
+          </Button>
+          <Button variant="outline" size="sm" asChild>
+            <a href="/api/fleet/export/bundle" download>
+              <FolderArchive className="h-3.5 w-3.5" />
+              <span>Evidence ZIP</span>
             </a>
           </Button>
         </div>

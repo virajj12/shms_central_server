@@ -12,6 +12,12 @@ import {
 } from '../lib/auth.js';
 import { sendPasswordResetEmail, getEmailTransporter } from '../lib/email.js';
 import { supabase } from '../lib/supabase.js';
+import {
+  buildFleetCsv,
+  fetchSnapshotBuffers,
+  buildFleetPdfBuffer,
+  buildFleetBundleZip,
+} from '../lib/export.js';
 
 const app = express();
 
@@ -622,6 +628,72 @@ app.get('/api/fleet/analytics', requireHotelTenant, async (req, res) => {
   try {
     const data = await db.getAnalytics(req.user.owner_id);
     return res.json(data);
+  } catch (err) {
+    return res.status(500).json({ detail: err.message });
+  }
+});
+
+function buildExportFilterParams(req, defaultLimit = 1000) {
+  const parsed = parseInt(String(req.query.limit || defaultLimit), 10);
+  const limit = Number.isFinite(parsed) && parsed > 0 ? Math.min(parsed, 2000) : defaultLimit;
+  return {
+    owner_id: req.user.owner_id,
+    category: req.query.category,
+    hotel_name: req.query.hotel_name,
+    edge_id: req.query.edge_id,
+    acknowledged: req.query.acknowledged !== undefined ? req.query.acknowledged === 'true' : null,
+    limit,
+  };
+}
+
+app.get('/api/fleet/export/csv', requireHotelTenant, async (req, res) => {
+  try {
+    const violations = await db.listViolations(buildExportFilterParams(req, 1000));
+    const csvContent = buildFleetCsv(violations);
+    const stamp = new Date().toISOString().slice(0, 10);
+    res.setHeader('Content-Type', 'text/csv; charset=utf-8');
+    res.setHeader('Content-Disposition', `attachment; filename="fleet_violations_${stamp}.csv"`);
+    res.setHeader('Cache-Control', 'no-store');
+    return res.send(Buffer.from(csvContent, 'utf8'));
+  } catch (err) {
+    return res.status(500).json({ detail: err.message });
+  }
+});
+
+app.get('/api/fleet/export/pdf', requireHotelTenant, async (req, res) => {
+  try {
+    const [violations, analytics] = await Promise.all([
+      db.listViolations(buildExportFilterParams(req, 500)),
+      db.getAnalytics(req.user.owner_id),
+    ]);
+    const imagesById = await fetchSnapshotBuffers(violations, 12);
+    const hotelTitle = req.user.hotel_name || violations[0]?.hotel_name || 'Smart Hotel Fleet';
+    const pdfBuffer = await buildFleetPdfBuffer({
+      hotelTitle,
+      analytics,
+      violations,
+      imagesById,
+    });
+    const stamp = new Date().toISOString().slice(0, 10);
+    res.setHeader('Content-Type', 'application/pdf');
+    res.setHeader('Content-Disposition', `inline; filename="fleet_audit_certificate_${stamp}.pdf"`);
+    res.setHeader('Cache-Control', 'no-store');
+    return res.send(pdfBuffer);
+  } catch (err) {
+    return res.status(500).json({ detail: err.message });
+  }
+});
+
+app.get('/api/fleet/export/bundle', requireHotelTenant, async (req, res) => {
+  try {
+    const violations = await db.listViolations(buildExportFilterParams(req, 500));
+    const imagesById = await fetchSnapshotBuffers(violations, 40);
+    const zipBuffer = await buildFleetBundleZip({ violations, imagesById });
+    const stamp = new Date().toISOString().slice(0, 10);
+    res.setHeader('Content-Type', 'application/zip');
+    res.setHeader('Content-Disposition', `attachment; filename="fleet_evidence_bundle_${stamp}.zip"`);
+    res.setHeader('Cache-Control', 'no-store');
+    return res.send(zipBuffer);
   } catch (err) {
     return res.status(500).json({ detail: err.message });
   }
